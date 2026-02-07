@@ -1,0 +1,126 @@
+﻿{
+  "team": "McLaren",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "lando-norris",
+      "name": { "en": "Lando Norris", "ja": "ランド・ノリス" },
+      "team": "McLaren",
+      "role": "driver",
+      "nationality": "United Kingdom",
+      "birth_date": "1999-11-13",
+      "age": 26,
+      "debut_year": 2019,
+      "career_stage": "prime",
+      "driving_style": "balanced",
+      "race_strengths": ["qualifying", "race_pace", "consistency"],
+      "risk_profile": "medium",
+      "personality_keywords": ["playful", "focused", "competitive"],
+      "fan_appeal": ["world_champion", "team_leader", "homegrown"],
+      "notable_traits": "プレッシャー下での集中力とスピードを併せ持つ、王者タイプの核。",
+      "career_highlights": [
+        "2025年F1ワールドチャンピオン",
+        "2019年にマクラーレンでF1デビュー",
+        "2024-2025年のコンストラクターズ連覇に貢献"
+      ],
+      "trivia": [
+        "イギリス・グラストンベリー出身で、幼少期はバイクに強い憧れがあった",
+        "2025年の最終戦でタイトルを決め、35人目のF1世界王者となった"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "cool",
+      "communication_tone": "direct",
+      "offtrack_identity": "world_champion",
+      "consistency_profile": "steady",
+      "pressure_performance": "clutch",
+      "preference_axes": {
+        "style": "balanced",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "world_champion",
+        "values": "teamwork"
+      },
+      "match_tags": ["champion", "team_leader", "qualifying_ace", "clutch"]
+    },
+    {
+      "id": "oscar-piastri",
+      "name": { "en": "Oscar Piastri", "ja": "オスカー・ピアストリ" },
+      "team": "McLaren",
+      "role": "driver",
+      "nationality": "Australia",
+      "birth_date": "2001-04-06",
+      "age": 24,
+      "debut_year": 2023,
+      "career_stage": "early",
+      "driving_style": "smooth",
+      "race_strengths": ["racecraft", "consistency", "qualifying"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "analytical", "composed"],
+      "fan_appeal": ["future_champion", "cool_head", "race_winner"],
+      "notable_traits": "冷静な判断と継続的な上積みで勝ち筋を作る“静かな強者”。",
+      "career_highlights": [
+        "FIA F3とFIA F2をデビュー年に連続制覇",
+        "2024年にF1初優勝を達成",
+        "2024-2025年のマクラーレン連続タイトルに貢献"
+      ],
+      "trivia": [
+        "幼少期はRCカー競技で全国レベルの実績があった",
+        "2022年の契約騒動を経てマクラーレンでF1デビューした"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "calm",
+      "communication_tone": "calm",
+      "offtrack_identity": "cool_head",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "rapid_rise",
+        "values": "composure"
+      },
+      "match_tags": ["cool", "consistent", "race_winner", "future_star"]
+    },
+    {
+      "id": "leonardo-fornaroli",
+      "name": { "en": "Leonardo Fornaroli", "ja": "レオナルド・フォルナローリ" },
+      "team": "McLaren",
+      "role": "reserve",
+      "nationality": "Italy",
+      "birth_date": "2004-12-03",
+      "age": 21,
+      "debut_year": 0,
+      "career_stage": "rookie",
+      "driving_style": "smooth",
+      "race_strengths": ["tyre_management", "consistency", "technical_feedback"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "methodical", "determined"],
+      "fan_appeal": ["f2_champion", "academy_star", "future_potential"],
+      "notable_traits": "緻密な走りと継続力で評価を積み上げてきた育成エース。",
+      "career_highlights": [
+        "2025年FIA F2王者",
+        "2026年マクラーレンのリザーブドライバーに就任",
+        "マクラーレン・ドライバー・ディベロップメント・プログラム所属"
+      ],
+      "trivia": [
+        "FIA F3とFIA F2を制覇した“連続王者”として注目された",
+        "イタリア・ピアチェンツァ出身の若手トップタレント"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "calm",
+      "communication_tone": "technical",
+      "offtrack_identity": "academy_focus",
+      "consistency_profile": "steady",
+      "pressure_performance": "developing",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "strategic",
+        "image": "stoic",
+        "story": "academy_rise",
+        "values": "engineering_focus"
+      },
+      "match_tags": ["reserve", "f2_champion", "technical", "future_prospect"]
+    }
+  ]
+}

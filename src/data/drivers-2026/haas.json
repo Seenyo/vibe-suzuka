@@ -1,0 +1,126 @@
+﻿{
+  "team": "Haas",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "esteban-ocon",
+      "name": { "en": "Esteban Ocon", "ja": "エステバン・オコン" },
+      "team": "Haas",
+      "role": "driver",
+      "nationality": "France",
+      "birth_date": "1996-09-17",
+      "age": 29,
+      "debut_year": 2016,
+      "career_stage": "prime",
+      "driving_style": "balanced",
+      "race_strengths": ["racecraft", "defensive_driving", "tyre_management"],
+      "risk_profile": "medium",
+      "personality_keywords": ["resilient", "methodical", "determined"],
+      "fan_appeal": ["race_winner", "grit", "team_builder"],
+      "notable_traits": "粘り強さと勝負所の冷静さで、崩れにくいミッドフィールドの守護者。",
+      "career_highlights": [
+        "2021年ハンガリーGPでF1初勝利",
+        "2025年にHaasへ加入し、2026年もレースドライバーとして継続",
+        "2026年はF1キャリア10年目のシーズン"
+      ],
+      "trivia": [
+        "キャリア初期に家族が家を売り、遠征資金を工面したという逸話がある",
+        "2021年の初優勝はグリッド8番手からの逆転劇だった"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "cool",
+      "communication_tone": "calm",
+      "offtrack_identity": "grit_story",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "balanced",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "comeback",
+        "values": "teamwork"
+      },
+      "match_tags": ["race_winner", "steady", "resilient", "comeback"]
+    },
+    {
+      "id": "oliver-bearman",
+      "name": { "en": "Oliver Bearman", "ja": "オリバー・ベアマン" },
+      "team": "Haas",
+      "role": "driver",
+      "nationality": "United Kingdom",
+      "birth_date": "2005-05-08",
+      "age": 20,
+      "debut_year": 2024,
+      "career_stage": "early",
+      "driving_style": "aggressive",
+      "race_strengths": ["adaptability", "qualifying", "racecraft"],
+      "risk_profile": "medium",
+      "personality_keywords": ["confident", "competitive", "focused"],
+      "fan_appeal": ["rookie_rise", "ferrari_academy", "future_star"],
+      "notable_traits": "突然の代役でも結果を残す即応力が武器の若手。",
+      "career_highlights": [
+        "2024年サウジアラビアGPでフェラーリの代役としてF1デビューし7位入賞",
+        "2024年にHaasで複数戦を走行して経験を積む",
+        "2025年にHaasのレースドライバーとしてフル参戦を開始"
+      ],
+      "trivia": [
+        "デビュー戦となったジェッダで最年少のフェラーリ入賞ドライバーになった",
+        "2025年のメキシコGPで自己最高位4位を記録した"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "fiery",
+      "communication_tone": "direct",
+      "offtrack_identity": "academy_graduate",
+      "consistency_profile": "developing",
+      "pressure_performance": "clutch",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "rookie_rise",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["young_star", "fast_growth", "fearless", "attack"]
+    },
+    {
+      "id": "ryo-hirakawa",
+      "name": { "en": "Ryo Hirakawa", "ja": "平川 亮" },
+      "team": "Haas",
+      "role": "reserve",
+      "nationality": "Japan",
+      "birth_date": "1994-03-07",
+      "age": 31,
+      "debut_year": 0,
+      "career_stage": "veteran",
+      "driving_style": "smooth",
+      "race_strengths": ["technical_feedback", "endurance_pace", "consistency"],
+      "risk_profile": "low",
+      "personality_keywords": ["calm", "analytical", "reliable"],
+      "fan_appeal": ["le_mans_winner", "wec_champion", "japanese_star"],
+      "notable_traits": "耐久王者として培った開発力と安定感で、チームの裏方を支える存在。",
+      "career_highlights": [
+        "2022年ル・マン24時間レース総合優勝",
+        "WECハイパーカー王者（2022、2023）",
+        "2025年にHaasの公式リザーブドライバー就任"
+      ],
+      "trivia": [
+        "トヨタのWECプログラムで世界最高峰の耐久レース経験を積んだ",
+        "Haasでのリザーブ就任がF1公式チームでの本格的な役割となった"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "calm",
+      "communication_tone": "technical",
+      "offtrack_identity": "endurance_champion",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "strategic",
+        "image": "stoic",
+        "story": "team_support",
+        "values": "engineering_focus"
+      },
+      "match_tags": ["reserve", "technical", "endurance", "reliable"]
+    }
+  ]
+}

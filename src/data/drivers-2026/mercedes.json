@@ -1,0 +1,126 @@
+﻿{
+  "team": "Mercedes",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "george-russell",
+      "name": { "en": "George Russell", "ja": "ジョージ・ラッセル" },
+      "team": "Mercedes",
+      "role": "driver",
+      "nationality": "United Kingdom",
+      "birth_date": "1998-02-15",
+      "age": 27,
+      "debut_year": 2019,
+      "career_stage": "prime",
+      "driving_style": "balanced",
+      "race_strengths": ["qualifying", "race_pace", "consistency"],
+      "risk_profile": "medium",
+      "personality_keywords": ["focused", "methodical", "competitive"],
+      "fan_appeal": ["team_leader", "qualifying_ace", "homegrown"],
+      "notable_traits": "精度の高い一発と戦略理解で勝負を作る、知性派のアタッカー。",
+      "career_highlights": [
+        "2017年GP3シリーズ王者",
+        "2018年FIA F2王者",
+        "2022年にメルセデスでF1初優勝"
+      ],
+      "trivia": [
+        "ルーキー年にチームメイトを予選で全戦上回った",
+        "座右の銘は『If in doubt, go flat out』として知られる"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "cool",
+      "communication_tone": "direct",
+      "offtrack_identity": "homegrown_leader",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "balanced",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "homegrown",
+        "values": "teamwork"
+      },
+      "match_tags": ["team_leader", "qualifying_ace", "steady", "homegrown"]
+    },
+    {
+      "id": "andrea-kimi-antonelli",
+      "name": { "en": "Andrea Kimi Antonelli", "ja": "アンドレア・キミ・アントネッリ" },
+      "team": "Mercedes",
+      "role": "driver",
+      "nationality": "Italy",
+      "birth_date": "2006-08-25",
+      "age": 19,
+      "debut_year": 2025,
+      "career_stage": "early",
+      "driving_style": "smooth",
+      "race_strengths": ["adaptability", "qualifying", "racecraft"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "analytical", "competitive"],
+      "fan_appeal": ["rookie_rise", "junior_graduate", "future_star"],
+      "notable_traits": "段階を飛び級してきたスピード型で、成長曲線が急。",
+      "career_highlights": [
+        "2022年にイタリアF4とADAC F4を同年制覇",
+        "2023年にFRMECとFRECAのタイトルを獲得",
+        "2026年もメルセデスのレースシートを継続"
+      ],
+      "trivia": [
+        "F3を飛ばしてF2へ進んだ異例のステップアップ",
+        "メルセデスの育成プログラム出身で最も注目を集める若手"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "calm",
+      "communication_tone": "calm",
+      "offtrack_identity": "academy_graduate",
+      "consistency_profile": "developing",
+      "pressure_performance": "developing",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "instinctive",
+        "image": "cool",
+        "story": "rookie_rise",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["young_star", "academy", "rapid_rise", "future_champion"]
+    },
+    {
+      "id": "frederik-vesti",
+      "name": { "en": "Frederik Vesti", "ja": "フレデリック・ヴェスティ" },
+      "team": "Mercedes",
+      "role": "reserve",
+      "nationality": "Denmark",
+      "birth_date": "2002-01-13",
+      "age": 24,
+      "debut_year": 0,
+      "career_stage": "early",
+      "driving_style": "smooth",
+      "race_strengths": ["technical_feedback", "consistency", "tyre_management"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "methodical", "disciplined"],
+      "fan_appeal": ["academy_star", "reserve_specialist", "future_potential"],
+      "notable_traits": "耐久と開発の両輪で支える“実務型”の育成エース。",
+      "career_highlights": [
+        "2019年フォーミュラ・リージョナル・ヨーロッパ王者",
+        "2023年F2ランキング2位（6勝）",
+        "2026年もメルセデスのリザーブドライバーを務める"
+      ],
+      "trivia": [
+        "IMSAでCadillacの耐久プログラムにも参戦経験がある",
+        "メルセデス育成としてFP1やシミュレーターの実績を積んできた"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "calm",
+      "communication_tone": "technical",
+      "offtrack_identity": "endurance_program",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "strategic",
+        "image": "stoic",
+        "story": "academy_rise",
+        "values": "engineering_focus"
+      },
+      "match_tags": ["reserve", "technical", "academy", "steady"]
+    }
+  ]
+}

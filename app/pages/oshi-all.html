@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 2026</title>
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body data-page="oshi-all">
+  <nav id="site-tabs"></nav>
+  <main class="main-shell oshi-all-shell">
+    <section class="oshi-all-head">
+      <h1 class="oshi-all-title">All Drivers</h1>
+    </section>
+
+    <section class="oshi-filters" data-filter-panel>
+      <details class="oshi-filter-expander">
+        <summary class="oshi-filter-summary">フィルタを開く</summary>
+        <div class="oshi-filter-body">
+          <div class="filter-row">
+            <label class="filter-label" for="oshi-search">名前検索</label>
+            <input id="oshi-search" class="input filter-input" type="text" data-search />
+          </div>
+          <div class="filter-groups" data-filter-groups></div>
+          <div class="filter-actions">
+            <button class="btn" type="button" data-clear>クリア</button>
+            <span class="filter-count" data-count>0 / 0</span>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="oshi-driver-grid" data-driver-grid></section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/scripts/base-layout.js"></script>
+  <script type="module" src="/scripts/pages/oshi-all.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+﻿{
+  "team": "Red Bull",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "max-verstappen",
+      "name": { "en": "Max Verstappen", "ja": "マックス・フェルスタッペン" },
+      "team": "Red Bull",
+      "role": "driver",
+      "nationality": "Netherlands",
+      "birth_date": "1997-09-30",
+      "age": 28,
+      "debut_year": 2015,
+      "career_stage": "prime",
+      "driving_style": "aggressive",
+      "race_strengths": ["race_pace", "overtaking", "consistency"],
+      "risk_profile": "medium",
+      "personality_keywords": ["intense", "focused", "decisive"],
+      "fan_appeal": ["four_time_champion", "record_wins", "red_bull_icon"],
+      "notable_traits": "圧倒的な勝負強さでレースを支配し、王者の基準を押し上げる存在。",
+      "career_highlights": [
+        "F1世界王者4回",
+        "F1通算71勝（2025年末時点）",
+        "F1史上最年少デビュー（17歳）"
+      ],
+      "trivia": [
+        "ベルギーのハッセルト生まれで、オランダ国籍で参戦している",
+        "F1プロフィールのキャリア統計で表彰台100回超を記録している"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "legend",
+      "communication_tone": "direct",
+      "offtrack_identity": "champion",
+      "consistency_profile": "elite",
+      "pressure_performance": "clutch",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "dynasty",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["legend", "champion", "dominant", "clutch"]
+    },
+    {
+      "id": "isack-hadjar",
+      "name": { "en": "Isack Hadjar", "ja": "イザック・ハジャー" },
+      "team": "Red Bull",
+      "role": "driver",
+      "nationality": "France",
+      "birth_date": "2004-09-28",
+      "age": 21,
+      "debut_year": 2025,
+      "career_stage": "early",
+      "driving_style": "aggressive",
+      "race_strengths": ["racecraft", "qualifying", "adaptability"],
+      "risk_profile": "medium",
+      "personality_keywords": ["ambitious", "confident", "competitive"],
+      "fan_appeal": ["rookie_rise", "red_bull_junior", "future_star"],
+      "notable_traits": "ルーキーイヤーの勢いをそのままトップチームへ持ち込む上昇株。",
+      "career_highlights": [
+        "2025年にF1デビュー（Racing Bulls）",
+        "2025年オランダGPで初表彰台（3位）",
+        "2026年にRed Bullへ昇格"
+      ],
+      "trivia": [
+        "パリ出身で、F1プロフィールでも“戦い抜いてF1に到達した”と語っている",
+        "F1キャリアで23戦出走し表彰台1回を記録している"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "fiery",
+      "communication_tone": "direct",
+      "offtrack_identity": "academy_graduate",
+      "consistency_profile": "developing",
+      "pressure_performance": "developing",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "rookie_rise",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["young_star", "fast_growth", "fearless", "future_champion"]
+    },
+    {
+      "id": "yuki-tsunoda",
+      "name": { "en": "Yuki Tsunoda", "ja": "角田 裕毅" },
+      "team": "Red Bull",
+      "role": "reserve",
+      "nationality": "Japan",
+      "birth_date": "2000-05-11",
+      "age": 25,
+      "debut_year": 2021,
+      "career_stage": "prime",
+      "driving_style": "aggressive",
+      "race_strengths": ["starts", "racecraft", "qualifying"],
+      "risk_profile": "medium",
+      "personality_keywords": ["fiery", "honest", "energetic"],
+      "fan_appeal": ["japanese_star", "fighter", "fan_favorite"],
+      "notable_traits": "強いバトル意識と攻めの姿勢で存在感を示してきたスピード型。",
+      "career_highlights": [
+        "F1自己最高位4位",
+        "F1予選自己最高位3位",
+        "F1通算111戦出走（2025年末時点）"
+      ],
+      "trivia": [
+        "神奈川県相模原市出身",
+        "2026年はRed Bullのテスト兼リザーブドライバーを務める"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "fiery",
+      "communication_tone": "direct",
+      "offtrack_identity": "fan_favorite",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "rapid_rise",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["fighter", "fan_favorite", "japanese_star", "aggressive"]
+    }
+  ]
+}

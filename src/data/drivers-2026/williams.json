@@ -1,0 +1,126 @@
+﻿{
+  "team": "Williams",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "alex-albon",
+      "name": { "en": "Alexander Albon", "ja": "アレクサンダー・アルボン" },
+      "team": "Williams",
+      "role": "driver",
+      "nationality": "Thailand",
+      "birth_date": "1996-03-23",
+      "age": 29,
+      "debut_year": 2019,
+      "career_stage": "prime",
+      "driving_style": "balanced",
+      "race_strengths": ["racecraft", "tyre_management", "qualifying"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "focused", "resilient"],
+      "fan_appeal": ["team_leader", "comeback_story", "steady_points"],
+      "notable_traits": "落ち着いた判断と集中力で、接戦の中でも着実に結果を拾うタイプ。",
+      "career_highlights": [
+        "F1表彰台2回（最高位3位）",
+        "2024年にウィリアムズと複数年契約延長し2026年新レギュレーションまで継続",
+        "2019年にF1デビュー"
+      ],
+      "trivia": [
+        "ロンドン生まれだがタイ国旗で参戦している",
+        "幼少期の初めての言葉がイタリア語だったというエピソードがある"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "cool",
+      "communication_tone": "calm",
+      "offtrack_identity": "comeback_story",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "balanced",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "comeback",
+        "values": "teamwork"
+      },
+      "match_tags": ["team_leader", "steady", "comeback", "fan_favorite"]
+    },
+    {
+      "id": "carlos-sainz",
+      "name": { "en": "Carlos Sainz", "ja": "カルロス・サインツ" },
+      "team": "Williams",
+      "role": "driver",
+      "nationality": "Spain",
+      "birth_date": "1994-09-01",
+      "age": 31,
+      "debut_year": 2015,
+      "career_stage": "prime",
+      "driving_style": "balanced",
+      "race_strengths": ["racecraft", "consistency", "starts"],
+      "risk_profile": "medium",
+      "personality_keywords": ["analytical", "driven", "competitive"],
+      "fan_appeal": ["race_winner", "experienced_anchor", "new_team_builder"],
+      "notable_traits": "緻密なレース運びと安定感で、チームの基盤を作れるタイプ。",
+      "career_highlights": [
+        "F1通算4勝・表彰台29回・ポール6回（2025年末時点）",
+        "2015年にトロ・ロッソでF1デビュー",
+        "2025年からウィリアムズ加入、2026年も継続参戦"
+      ],
+      "trivia": [
+        "マドリード出身のスペイン人ドライバー",
+        "F1参戦から一度もシートを失わず、毎年グリッドに残り続けている"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "cool",
+      "communication_tone": "direct",
+      "offtrack_identity": "team_builder",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "balanced",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "new_project",
+        "values": "teamwork"
+      },
+      "match_tags": ["race_winner", "experienced", "steady", "builder"]
+    },
+    {
+      "id": "luke-browning",
+      "name": { "en": "Luke Browning", "ja": "ルーク・ブラウニング" },
+      "team": "Williams",
+      "role": "reserve",
+      "nationality": "United Kingdom",
+      "birth_date": "2002-01-31",
+      "age": 23,
+      "debut_year": 0,
+      "career_stage": "rookie",
+      "driving_style": "smooth",
+      "race_strengths": ["technical_feedback", "consistency", "learning_curve"],
+      "risk_profile": "low",
+      "personality_keywords": ["calm", "methodical", "determined"],
+      "fan_appeal": ["academy_star", "future_potential", "rising_talent"],
+      "notable_traits": "開発と実戦を両立しながら、次のF1候補として成長する育成枠。",
+      "career_highlights": [
+        "2026年ウィリアムズF1リザーブドライバー就任",
+        "2025年F2で1勝・9回表彰台、ランキング4位",
+        "2026年にスーパーフォーミュラへ参戦（Team Kondo）"
+      ],
+      "trivia": [
+        "2023年にウィリアムズ・ドライバー・アカデミーへ加入",
+        "F1でFP1走行を複数回経験している"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "calm",
+      "communication_tone": "technical",
+      "offtrack_identity": "academy_focus",
+      "consistency_profile": "developing",
+      "pressure_performance": "developing",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "strategic",
+        "image": "stoic",
+        "story": "academy_rise",
+        "values": "learning"
+      },
+      "match_tags": ["reserve", "academy", "future_prospect", "long_term"]
+    }
+  ]
+}

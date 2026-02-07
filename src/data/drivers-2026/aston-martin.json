@@ -1,0 +1,126 @@
+﻿{
+  "team": "Aston Martin",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "fernando-alonso",
+      "name": { "en": "Fernando Alonso", "ja": "フェルナンド・アロンソ" },
+      "team": "Aston Martin",
+      "role": "driver",
+      "nationality": "Spain",
+      "birth_date": "1981-07-29",
+      "age": 44,
+      "debut_year": 2001,
+      "career_stage": "veteran",
+      "driving_style": "aggressive",
+      "race_strengths": ["racecraft", "starts", "wet_weather"],
+      "risk_profile": "medium",
+      "personality_keywords": ["intense", "driven", "clever"],
+      "fan_appeal": ["two_time_champion", "veteran_master", "strategist"],
+      "notable_traits": "経験と読みの深さでレースを組み立てる、現役屈指の勝負師。",
+      "career_highlights": [
+        "F1世界王者2回（2005、2006）",
+        "長年のキャリアでF1史上最多出走記録を更新",
+        "WECとル・マン24時間でも頂点を経験"
+      ],
+      "trivia": [
+        "F1ではミナルディでデビューした",
+        "モータースポーツの“トリプルクラウン”達成を目指しインディ500にも挑戦した"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "legend",
+      "communication_tone": "direct",
+      "offtrack_identity": "global_icon",
+      "consistency_profile": "elite",
+      "pressure_performance": "clutch",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "legend",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["legend", "champion", "strategist", "clutch"]
+    },
+    {
+      "id": "lance-stroll",
+      "name": { "en": "Lance Stroll", "ja": "ランス・ストロール" },
+      "team": "Aston Martin",
+      "role": "driver",
+      "nationality": "Canada",
+      "birth_date": "1998-10-29",
+      "age": 27,
+      "debut_year": 2017,
+      "career_stage": "prime",
+      "driving_style": "balanced",
+      "race_strengths": ["racecraft", "wet_weather", "starts"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "focused", "stubborn"],
+      "fan_appeal": ["front_row_flash", "homegrown", "steady_points"],
+      "notable_traits": "一発の速さと雨での強さを秘めた、意外性のあるアタッカー。",
+      "career_highlights": [
+        "2016年FIA F3欧州選手権王者",
+        "2017年アゼルバイジャンGPで初表彰台",
+        "2020年イタリアGPでF1初ポールポジション"
+      ],
+      "trivia": [
+        "F1デビュー前にウィリアムズの旧型車で長距離テストを重ねた",
+        "雨のレースで上位に食い込むレースが多い"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "cool",
+      "communication_tone": "calm",
+      "offtrack_identity": "steady_builder",
+      "consistency_profile": "medium",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "balanced",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "homegrown",
+        "values": "teamwork"
+      },
+      "match_tags": ["front_row_flash", "steady", "wet_specialist", "underrated"]
+    },
+    {
+      "id": "jak-crawford",
+      "name": { "en": "Jak Crawford", "ja": "ジャック・クロフォード" },
+      "team": "Aston Martin",
+      "role": "reserve",
+      "nationality": "United States",
+      "birth_date": "2005-05-02",
+      "age": 20,
+      "debut_year": 0,
+      "career_stage": "rookie",
+      "driving_style": "aggressive",
+      "race_strengths": ["raw_speed", "adaptability", "racecraft"],
+      "risk_profile": "medium",
+      "personality_keywords": ["confident", "focused", "ambitious"],
+      "fan_appeal": ["academy_star", "future_potential", "american_talent"],
+      "notable_traits": "F2で勝利を重ね、F1直結のステップに立った“上り調子”の若手。",
+      "career_highlights": [
+        "2026年アストンマーティンのサードドライバーに就任",
+        "2024年F2で初勝利を含む表彰台を獲得",
+        "2025年メキシコGPのFP1でF1初走行"
+      ],
+      "trivia": [
+        "少年期はカートだけでなくストックカーにも強い関心があった",
+        "F2では予選からレースペースまで成長を見せた"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "fiery",
+      "communication_tone": "direct",
+      "offtrack_identity": "academy_focus",
+      "consistency_profile": "developing",
+      "pressure_performance": "developing",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "academy_rise",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["academy", "fast_growth", "future_prospect", "american_talent"]
+    }
+  ]
+}

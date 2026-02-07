@@ -1,0 +1,126 @@
+﻿{
+  "team": "Alpine",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "pierre-gasly",
+      "name": { "en": "Pierre Gasly", "ja": "ピエール・ガスリー" },
+      "team": "Alpine",
+      "role": "driver",
+      "nationality": "France",
+      "birth_date": "1996-02-07",
+      "age": 29,
+      "debut_year": 2017,
+      "career_stage": "prime",
+      "driving_style": "balanced",
+      "race_strengths": ["qualifying", "race_pace", "tyre_management"],
+      "risk_profile": "medium",
+      "personality_keywords": ["resilient", "focused", "calm"],
+      "fan_appeal": ["race_winner", "team_leader", "comeback_story"],
+      "notable_traits": "逆境を越えて結果を積み上げてきた、安定感と勝負どころの強さが光るタイプ。",
+      "career_highlights": [
+        "2020年イタリアGPでF1初優勝",
+        "2024年サンパウロGPでアルピーヌの表彰台を獲得",
+        "2016年GP2シリーズ王者"
+      ],
+      "trivia": [
+        "父・祖父・祖母もモータースポーツ経験を持つレーシングファミリー出身",
+        "少年期はアイスホッケーやサッカーにも取り組んでいた"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "cool",
+      "communication_tone": "technical",
+      "offtrack_identity": "motorsport_family",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "balanced",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "comeback",
+        "values": "teamwork"
+      },
+      "match_tags": ["race_winner", "steady", "team_leader", "resilient"]
+    },
+    {
+      "id": "franco-colapinto",
+      "name": { "en": "Franco Colapinto", "ja": "フランコ・コラピント" },
+      "team": "Alpine",
+      "role": "driver",
+      "nationality": "Argentina",
+      "birth_date": "2003-05-27",
+      "age": 22,
+      "debut_year": 2024,
+      "career_stage": "early",
+      "driving_style": "adaptive",
+      "race_strengths": ["adaptability", "racecraft", "qualifying"],
+      "risk_profile": "medium",
+      "personality_keywords": ["confident", "determined", "competitive"],
+      "fan_appeal": ["rookie_rise", "national_pride", "underdog"],
+      "notable_traits": "限られた機会を一気にチャンスへ変え、短期間で評価を上げた上昇型。",
+      "career_highlights": [
+        "2024年イタリアGPでF1デビュー",
+        "アルゼンチン出身として23年ぶりにF1に参戦",
+        "2026年もアルピーヌのレースシートを継続"
+      ],
+      "trivia": [
+        "2023年にウィリアムズ・ドライバー・アカデミー加入",
+        "2024年イギリスGPでFP1デビューを果たした"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "fiery",
+      "communication_tone": "direct",
+      "offtrack_identity": "national_pioneer",
+      "consistency_profile": "developing",
+      "pressure_performance": "developing",
+      "preference_axes": {
+        "style": "adaptive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "rookie_rise",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["young_star", "fast_growth", "fan_favorite", "attacking"]
+    },
+    {
+      "id": "paul-aron",
+      "name": { "en": "Paul Aron", "ja": "ポール・アロン" },
+      "team": "Alpine",
+      "role": "reserve",
+      "nationality": "Estonia",
+      "birth_date": "2004-02-04",
+      "age": 21,
+      "debut_year": 0,
+      "career_stage": "rookie",
+      "driving_style": "smooth",
+      "race_strengths": ["technical_feedback", "consistency", "development"],
+      "risk_profile": "medium",
+      "personality_keywords": ["analytical", "quiet", "disciplined"],
+      "fan_appeal": ["academy_prospect", "future_potential", "technical_brain"],
+      "notable_traits": "開発とシミュレーターで存在感を発揮し、次の昇格候補として注目される育成枠。",
+      "career_highlights": [
+        "FIA F3選手権3位（2023）",
+        "2025年にアルピーヌのリザーブドライバー就任",
+        "FP1走行やTPCで走行経験を積み重ねる"
+      ],
+      "trivia": [
+        "兄のラルフ・アロンもレーシングドライバーとして活動している",
+        "Hitech出身で、F2で複数の表彰台を獲得した"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "calm",
+      "communication_tone": "technical",
+      "offtrack_identity": "academy_focus",
+      "consistency_profile": "steady",
+      "pressure_performance": "developing",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "strategic",
+        "image": "stoic",
+        "story": "academy_rise",
+        "values": "engineering_focus"
+      },
+      "match_tags": ["reserve", "technical", "future_prospect", "quiet_focus"]
+    }
+  ]
+}

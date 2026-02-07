@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F1 2026 - The Future of Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/app.css">
+  <style>
+    :root {
+      /* Colors */
+      --racing-red: #e10600;
+      --racing-red-dim: rgba(225, 6, 0, 0.3);
+      --track-gray: #1a1a1a;
+      --bg-dark: #000;
+      --bg-section: #0a0a0a;
+      --text-primary: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.5);
+      --text-dim: rgba(255, 255, 255, 0.2);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-light: rgba(255, 255, 255, 0.15);
+
+      /* Team colors */
+      --team-redbull: #3671C6;
+      --team-ferrari: #E80020;
+      --team-mercedes: #27F4D2;
+      --team-mclaren: #FF8000;
+      --team-aston: #229971;
+      --team-alpine: #FF87BC;
+      --team-williams: #64C4FF;
+      --team-sauber: #52E252;
+      --team-haas: #B6BABD;
+      --team-rb: #6692FF;
+      --team-cadillac: #C9B037;
+
+      /* Typography */
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Spacing */
+      --section-padding: clamp(60px, 10vw, 120px);
+
+      /* Breakpoints reference */
+      --bp-sm: 480px;
+      --bp-md: 768px;
+      --bp-lg: 1024px;
+      --bp-xl: 1280px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-dark);
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ==================== GLOBAL COMPONENTS ==================== */
+
+    .frame-corner {
+      position: fixed;
+      width: 50px;
+      height: 50px;
+      border: 1px solid var(--border-subtle);
+      pointer-events: none;
+      z-index: 1000;
+      transition: opacity 0.3s;
+    }
+    .frame-corner--tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+    .frame-corner--tr { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+    .frame-corner--bl { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+    .frame-corner--br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+    /* Navigation dots */
+    .nav-dots {
+      position: fixed;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 1000;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--text-muted);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-dot:hover,
+    .nav-dot.active {
+      background: var(--racing-red);
+      border-color: var(--racing-red);
+      transform: scale(1.3);
+    }
+
+    /* Year marker */
+    .year-marker {
+      position: fixed;
+      top: 30px;
+      left: 30px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+      z-index: 1000;
+    }
+
+    /* Section base styles */
+    .section {
+      min-height: 100vh;
+      padding: var(--section-padding);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section-title .accent {
+      color: var(--racing-red);
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+
+    /* ==================== HERO SECTION ==================== */
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+      perspective-origin: 50% 50%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      letter-spacing: 0.2em;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .hero-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--racing-red);
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+      color: var(--text-muted);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .circuit-wrapper {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+
+    .circuit-wrapper::before {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 100px;
+      background: radial-gradient(ellipse, var(--racing-red-dim) 0%, transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Hide circuit glow during zoom */
+    .scrollytelling.is-zoomed .circuit-wrapper::before {
+      opacity: 0;
+    }
+
+    .circuit-svg {
+      max-width: 650px;
+      width: 80vw;
+      height: auto;
+    }
+
+    #track {
+      fill: none;
+      stroke: var(--track-gray);
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #racing-line {
+      fill: none;
+      stroke: var(--racing-red);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .car {
+      filter: drop-shadow(0 0 8px var(--racing-red));
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 1;
+      transition: opacity 0.5s;
+    }
+
+    .scroll-hint.hidden {
+      opacity: 0;
+    }
+
+    .scroll-hint__text {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .scroll-hint__line {
+      width: 1px;
+      height: 35px;
+      background: linear-gradient(to bottom, var(--text-muted), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.4; }
+    }
+
+    /* ==================== APPEAL SECTION ==================== */
+
+    .appeal {
+      background: var(--bg-section);
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    .appeal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .appeal-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .appeal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--racing-red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .appeal-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .appeal-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      color: var(--racing-red);
+    }
+
+    .appeal-stat {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .appeal-unit {
+      font-size: 0.75rem;
+      color: var(--racing-red);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .appeal-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .appeal-detail {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* ==================== TRIVIA SECTION ==================== */
+
+    .trivia {
+      background: var(--bg-dark);
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    .trivia-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .trivia-card {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    .trivia-card:last-child {
+      border-bottom: none;
+    }
+
+    .trivia-number {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: var(--racing-red);
+      line-height: 1;
+      min-width: 120px;
+      text-align: right;
+    }
+
+    .trivia-content {
+      flex: 1;
+    }
+
+    .trivia-text {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .trivia-detail {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ==================== RULES SECTION ==================== */
+
+    .rules {
+      background: var(--bg-section);
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .rule-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 40px 32px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .rule-card--featured {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .rule-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .rule-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--racing-red);
+    }
+
+    .rule-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+    }
+
+    .rule-content {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    .rule-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .rule-stat {
+      text-align: center;
+    }
+
+    .rule-stat__value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--racing-red);
+    }
+
+    .rule-stat__label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Power chart */
+    .power-chart {
+      width: 180px;
+      height: 180px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .power-chart svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .power-chart__bg {
+      fill: none;
+      stroke: var(--track-gray);
+      stroke-width: 20;
+    }
+
+    .power-chart__ice {
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 20;
+      stroke-dasharray: 0 283;
+      transition: stroke-dasharray 1.5s ease;
+    }
+
+    .power-chart__electric {
+      fill: none;
+      stroke: var(--racing-red);
+      stroke-width: 20;
+      stroke-dasharray: 0 283;
+      transition: stroke-dasharray 1.5s ease;
+    }
+
+    .power-chart__center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .power-chart__label {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .power-chart__value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+    }
+
+    /* ==================== TEAMS SECTION ==================== */
+
+    .teams {
+      background: var(--bg-dark);
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .team-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .team-card:hover {
+      transform: scale(1.02);
+      border-color: var(--team-color, var(--border-light));
+    }
+
+    .team-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--team-color, var(--racing-red));
+    }
+
+    .team-card--new {
+      border-color: var(--team-cadillac);
+    }
+
+    .team-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--racing-red);
+      color: white;
+      font-size: 0.55rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      padding-right: 50px;
+    }
+
+    .team-drivers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .driver {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .driver__number {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--team-color, var(--racing-red));
+      min-width: 32px;
+    }
+
+    .driver__name {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ==================== FOOTER ==================== */
+
+    .footer {
+      background: var(--bg-section);
+      padding: 60px var(--section-padding);
+      text-align: center;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 24px;
+    }
+
+    .back-to-top:hover {
+      background: var(--racing-red);
+      border-color: var(--racing-red);
+      color: white;
+    }
+
+    .footer-credits {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+
+    .footer-credits a {
+      color: var(--racing-red);
+      text-decoration: none;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+
+    @media (max-width: 1024px) {
+      .teams-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .appeal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .frame-corner,
+      .nav-dots {
+        display: none;
+      }
+
+      .year-marker {
+        top: 20px;
+        left: 20px;
+        font-size: 12px;
+      }
+
+      .section {
+        padding: 60px 20px;
+      }
+
+      .appeal-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .appeal-card {
+        padding: 24px 20px;
+      }
+
+      .trivia-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+      }
+
+      .trivia-number {
+        min-width: auto;
+        text-align: center;
+        font-size: 3rem;
+      }
+
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rule-card--featured {
+        grid-column: span 1;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .teams-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .team-card {
+        padding: 20px 16px;
+      }
+
+      .team-name {
+        font-size: 0.95rem;
+      }
+
+      .driver__name {
+        font-size: 0.65rem;
+      }
+
+      .power-chart {
+        width: 150px;
+        height: 150px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .teams-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .circuit-svg {
+        width: 95vw;
+      }
+
+      .rule-stats {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==================== COUNTDOWN INTRO ==================== */
+
+    .countdown-intro {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      overflow: hidden;
+      z-index: 100;
+    }
+
+    .countdown-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .countdown-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(225, 6, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(225, 6, 0, 0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 20%, transparent 70%);
+      animation: gridPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes gridPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+
+    .countdown-pulse {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 600px;
+      height: 600px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(225, 6, 0, 0.08) 0%, transparent 60%);
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+    }
+
+    .countdown-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out 0.3s forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .countdown-timer {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 2vw, 24px);
+    }
+
+    .countdown-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .countdown-value {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 12vw, 8rem);
+      line-height: 1;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+      min-width: 2ch;
+      text-align: center;
+      text-shadow:
+        0 0 40px rgba(225, 6, 0, 0.3),
+        0 0 80px rgba(225, 6, 0, 0.15);
+      transition: text-shadow 0.3s ease;
+    }
+
+    .countdown-value--seconds {
+      color: var(--racing-red);
+      text-shadow:
+        0 0 30px rgba(225, 6, 0, 0.6),
+        0 0 60px rgba(225, 6, 0, 0.4),
+        0 0 100px rgba(225, 6, 0, 0.2);
+    }
+
+    .countdown-unit {
+      font-family: var(--font-mono);
+      font-size: clamp(0.5rem, 1vw, 0.7rem);
+      letter-spacing: 0.3em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .countdown-sep {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 8vw, 5rem);
+      color: var(--text-dim);
+      margin-bottom: 24px;
+    }
+
+    /* Hide global UI during countdown and corner tour */
+    body.countdown-active .hamburger-nav,
+    body.countdown-active .year-marker,
+    body.countdown-active .frame-corner,
+    body.countdown-active .nav-dots,
+    body.is-touring .hamburger-nav,
+    body.is-touring .year-marker,
+    body.is-touring .frame-corner,
+    body.is-touring .nav-dots,
+    body.is-touring #site-tabs {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hamburger-nav,
+    .year-marker,
+    .frame-corner,
+    .nav-dots {
+      transition: opacity 0.5s ease;
+    }
+
+    .countdown-event {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out 0.8s forwards;
+    }
+
+    .countdown-event-name {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
+      letter-spacing: 0.15em;
+      color: var(--text-primary);
+    }
+
+    .countdown-scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .countdown-scroll-hint.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .countdown-scroll-text {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .countdown-scroll-arrow {
+      width: 20px;
+      height: 20px;
+      color: var(--racing-red);
+      animation: bounceArrow 1.5s ease-in-out infinite;
+    }
+
+    @keyframes bounceArrow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    @media (max-width: 768px) {
+      .countdown-timer {
+        gap: 6px;
+      }
+
+      .countdown-sep {
+        margin-bottom: 16px;
+      }
+
+      .countdown-block {
+        gap: 4px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .countdown-pulse {
+        width: 350px;
+        height: 350px;
+      }
+
+      .countdown-grid {
+        background-size: 50px 50px;
+      }
+    }
+
+    /* ==================== SCROLLYTELLING ==================== */
+
+    .scrollytelling {
+      position: relative;
+      /* Height for pinned scroll */
+      height: 800vh;
+    }
+
+    .scrollytelling-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      /* Allow overflow when zoomed */
+      overflow: visible;
+      /* Transition for padding removal during zoom */
+      transition: padding 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Clip only when not zoomed */
+    .scrollytelling:not(.is-zoomed) .scrollytelling-sticky {
+      overflow: hidden;
+    }
+
+    /* Remove section padding during zoom for full-screen effect */
+    .scrollytelling.is-zoomed .scrollytelling-sticky {
+      padding: 0 !important;
+    }
+
+    /* CRITICAL: Remove overflow:hidden from ALL containers during zoom to prevent clipping */
+    .scrollytelling.is-zoomed,
+    .scrollytelling.is-zoomed .hero,
+    .scrollytelling.is-zoomed .scrollytelling-layout,
+    .scrollytelling.is-zoomed .scrollytelling-circuit,
+    .scrollytelling.is-zoomed .hero-content,
+    .scrollytelling.is-zoomed .circuit-wrapper {
+      overflow: visible !important;
+    }
+
+    /* NOTE: Removed body.zooming overflow-x rule - it shifts fixed elements like hamburger menu */
+
+    .scrollytelling-layout {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    /* Circuit area - centered, fills entire viewport */
+    .scrollytelling-circuit {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      /* 3D perspective container */
+      perspective: 1800px;
+      perspective-origin: 50% 50%;
+      /* Smooth transition for full-screen expansion */
+      transition: inset 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  padding 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Full-screen edge-to-edge when zoomed - use fixed position to escape all parent clipping */
+    .scrollytelling.is-zoomed .scrollytelling-circuit {
+      position: fixed;
+      inset: 0;
+      margin: 0;
+      padding: 3vh 0 0;
+      z-index: 5;
+      width: 100vw;
+      height: 100vh;
+      overflow: visible !important;
+      justify-content: flex-start;
+    }
+
+    /* Hero content centered */
+    .scrollytelling .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Circuit wrapper - NO transforms here, just container */
+    .scrollytelling .circuit-wrapper {
+      position: relative;
+    }
+
+    /* SVG gets the 3D transforms directly */
+    .scrollytelling .circuit-svg {
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      /* REMOVED will-change: transform - it creates a containing block that clips 3D content */
+      /* Allow SVG to scale up when zoomed */
+      transition: max-width 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* SVG expands when zoomed - constrain height so card fits below */
+    .scrollytelling.is-zoomed .circuit-svg {
+      max-width: none;
+      width: 90vw;
+      max-height: 55vh;
+      overflow: visible;
+    }
+
+    /* Side panel - fixed to bottom-center */
+    .scrollytelling-panel {
+      position: fixed;
+      left: 50%;
+      bottom: 40px;
+      top: auto;
+      right: auto;
+      transform: translateX(-50%) translateY(30px);
+      width: calc(100% - 80px);
+      max-width: 720px;
+      opacity: 0;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .scrollytelling-panel.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .corner-card {
+      background: rgba(8, 8, 10, 0.9);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 20px 32px;
+      box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      text-align: center;
+    }
+
+    .corner-name {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+
+    /* Scroll arrow between corners */
+    .tour-scroll-arrow {
+      position: fixed;
+      left: 50%;
+      bottom: 48px;
+      transform: translateX(-50%) translateY(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .tour-scroll-arrow.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tour-scroll-arrow__text {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .tour-scroll-arrow__icon {
+      width: 20px;
+      height: 20px;
+      stroke: rgba(255, 255, 255, 0.5);
+      animation: arrowBounce 1.5s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    .corner-turns {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--racing-red);
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+
+    .corner-desc {
+      font-family: 'Kaisei Opti', serif;
+      font-size: 0.95rem;
+      line-height: 2;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Smooth fade for hero title/tagline during zoom */
+    .hero-title,
+    .hero-tagline,
+    .scroll-hint {
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scrollytelling.is-zoomed .hero-title,
+    .scrollytelling.is-zoomed .hero-tagline,
+    .scrollytelling.is-zoomed .scroll-hint,
+    .scrollytelling.is-touring .hero-title,
+    .scrollytelling.is-touring .hero-tagline,
+    .scrollytelling.is-touring .scroll-hint {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Racing line fade during zoom */
+    #racing-line {
+      transition: opacity 0.5s ease;
+    }
+
+    .scrollytelling.is-zoomed #racing-line {
+      opacity: 0;
+    }
+
+    /* Car fade during zoom */
+    .scrollytelling.is-zoomed .car {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .car {
+      transition: opacity 0.5s ease;
+    }
+
+    /* Highlighted curve glow effect */
+    .corner-highlight {
+      fill: none;
+      stroke: var(--racing-red);
+      stroke-width: 16;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      filter: blur(0px);
+      transition: opacity 0.6s ease;
+    }
+
+    .scrollytelling.is-zoomed .corner-highlight.is-active {
+      opacity: 1;
+      animation: curveGlow 2s ease-in-out infinite;
+    }
+
+    .corner-card {
+      display: none;
+    }
+
+    .corner-card.is-active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes curveGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(225, 6, 0, 0.6))
+                drop-shadow(0 0 20px rgba(225, 6, 0, 0.4))
+                drop-shadow(0 0 40px rgba(225, 6, 0, 0.2));
+        stroke-width: 16;
+      }
+      50% {
+        filter: drop-shadow(0 0 12px rgba(225, 6, 0, 0.8))
+                drop-shadow(0 0 30px rgba(225, 6, 0, 0.5))
+                drop-shadow(0 0 60px rgba(225, 6, 0, 0.3));
+        stroke-width: 18;
+      }
+    }
+
+    /* Track base becomes more subtle during zoom */
+    .scrollytelling.is-zoomed #track {
+      stroke: rgba(40, 40, 45, 0.8);
+      transition: stroke 0.5s ease;
+    }
+
+    #track {
+      transition: stroke 0.5s ease;
+    }
+
+    @media (max-width: 1024px) {
+      .scrollytelling-panel {
+        max-width: 420px;
+      }
+
+      .corner-card {
+        padding: 24px;
+      }
+
+      .corner-name {
+        font-size: 1.8rem;
+      }
+
+      .scrollytelling-circuit {
+        perspective: 1400px;
+      }
+
+      .scrollytelling.is-zoomed .circuit-svg {
+        width: 95vw;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .scrollytelling-panel {
+        max-width: calc(100% - 48px);
+        bottom: 24px;
+      }
+
+      .corner-card {
+        padding: 20px 24px;
+      }
+
+      .corner-name {
+        font-size: 1.6rem;
+      }
+
+      .corner-desc {
+        font-size: 0.85rem;
+        line-height: 1.8;
+      }
+
+      .scrollytelling-circuit {
+        perspective: 1000px;
+      }
+
+      .scrollytelling.is-zoomed .circuit-svg {
+        width: 100vw;
+      }
+    }
+  </style>
+</head>
+<body data-page="">
+  <!-- COUNTDOWN INTRO -->
+  <section id="countdown-intro" class="countdown-intro">
+    <div class="countdown-bg">
+      <div class="countdown-grid"></div>
+      <div class="countdown-pulse"></div>
+    </div>
+    <div class="countdown-content">
+      <div class="countdown-timer" id="countdown-timer">
+        <div class="countdown-block">
+          <span class="countdown-value" data-unit="days">00</span>
+          <span class="countdown-unit">DAYS</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-block">
+          <span class="countdown-value" data-unit="hours">00</span>
+          <span class="countdown-unit">HRS</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-block">
+          <span class="countdown-value" data-unit="minutes">00</span>
+          <span class="countdown-unit">MIN</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-block">
+          <span class="countdown-value countdown-value--seconds" data-unit="seconds">00</span>
+          <span class="countdown-unit">SEC</span>
+        </div>
+      </div>
+      <div class="countdown-event">
+        <span class="countdown-event-name">2026 JAPANESE GRAND PRIX</span>
+      </div>
+    </div>
+    <div class="countdown-scroll-hint" id="countdown-scroll-hint">
+      <span class="countdown-scroll-text">SCROLL TO EXPLORE</span>
+      <svg class="countdown-scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <nav id="site-tabs"></nav>
+  <!-- Global UI -->
+  <div class="frame-corner frame-corner--tl"></div>
+  <div class="frame-corner frame-corner--tr"></div>
+  <div class="frame-corner frame-corner--bl"></div>
+  <div class="frame-corner frame-corner--br"></div>
+
+  <div class="year-marker">F1 2026</div>
+
+  <nav class="nav-dots">
+    <a href="#hero" class="nav-dot active" data-section="0"></a>
+    <a href="#appeal" class="nav-dot" data-section="1"></a>
+    <a href="#trivia" class="nav-dot" data-section="2"></a>
+    <a href="#rules" class="nav-dot" data-section="3"></a>
+    <a href="#teams" class="nav-dot" data-section="4"></a>
+  </nav>
+
+  <!-- SCROLLYTELLING CONTAINER -->
+  <div class="scrollytelling" id="scrollytelling">
+    <!-- HERO SECTION (Sticky) -->
+    <section id="hero" class="section hero scrollytelling-sticky">
+      <div class="scrollytelling-layout">
+        <div class="scrollytelling-circuit">
+          <div class="hero-content">
+            <h1 class="hero-title">SUZUKA</h1>
+            <p class="hero-tagline">Japanese Grand Prix</p>
+
+            <div class="circuit-wrapper" id="circuit-wrapper">
+              <svg class="circuit-svg" id="circuit-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- Corner highlights - only the active one glows -->
+          <path class="corner-highlight" data-corner="s-curves" d="M 662.0,344.8 L 653.4,343.3 L 644.5,343.1 L 635.8,341.8 L 628.1,337.5 L 622.4,330.8 L 619.5,322.5 L 617.0,314.0 L 614.5,305.5 L 611.3,297.3 L 605.9,290.3 L 598.9,285.0 L 590.6,282.0 L 581.8,281.2 L 573.0,281.2 L 564.2,280.5 L 556.0,277.1 L 549.1,271.7 L 543.9,264.6 L 541.1,256.2 L 541.3,247.5 L 544.0,239.0 L 546.9,230.7 L 549.8,222.3 L 551.4,213.7 L 550.2,204.9 L 546.5,196.9 L 540.6,190.4 L 533.1,185.8 L 525.1,181.9 L 516.9,178.7 L 508.5,176.0 L 499.7,175.0 L 490.8,174.8"/>
+          <path class="corner-highlight" data-corner="hairpin" d="M 321.8,167.1 L 319.9,158.5 L 318.3,149.8 L 317.8,141.0 L 319.6,132.3 L 322.7,124.1 L 326.3,115.9 L 329.8,107.8 L 332.2,99.4 L 327.3,92.8 L 319.2,95.2 L 314.2,102.4 L 310.1,110.3 L 305.5,117.8 L 300.7,125.2 L 296.0,132.7 L 291.2,140.2 L 285.6,147.0"/>
+          <path class="corner-highlight" data-corner="spoon" d="M 229.5,166.4 L 220.7,165.5 L 212.0,164.0 L 203.4,162.0 L 195.0,159.3 L 186.5,156.5 L 178.3,153.4 L 170.4,149.4 L 162.8,144.8 L 155.7,139.6 L 149.1,133.7 L 143.2,127.1 L 138.0,120.0 L 133.5,112.4 L 129.7,104.4 L 126.0,96.3 L 122.4,88.3 L 118.7,80.2 L 115.0,72.2 L 111.4,64.1 L 106.3,57.0 L 98.9,52.2 L 90.4,50.1 L 81.5,50.3 L 72.8,51.7 L 64.3,54.3 L 56.7,58.6 L 51.9,65.9 L 50.0,74.5 L 51.4,83.2 L 55.3,91.1 L 60.9,97.9"/>
+          <path class="corner-highlight" data-corner="130r" d="M 358.9,222.1 L 367.4,219.3 L 375.6,216.3 L 383.7,212.5 L 391.3,208.2 L 398.6,203.1 L 405.6,197.7 L 412.2,191.8 L 418.6,185.8 L 425.0,179.6 L 431.4,173.5 L 437.8,167.4 L 444.2,161.3 L 450.7,155.2 L 457.4,149.5 L 464.3,144.0 L 472.4,142.6 L 479.4,148.0 L 487.3,151.3"/>
+          <path id="track" d="M 592.2,176.1 L 598.0,182.8 L 603.8,189.5 L 609.5,196.2 L 615.3,203.0 L 621.0,209.7 L 626.8,216.4 L 632.5,223.1 L 638.3,229.9 L 644.0,236.6 L 649.8,243.3 L 655.5,250.0 L 661.2,256.8 L 667.0,263.5 L 672.7,270.3 L 678.4,277.0 L 684.2,283.7 L 689.9,290.5 L 695.6,297.2 L 701.3,304.0 L 707.0,310.8 L 712.7,317.5 L 718.4,324.3 L 724.1,331.1 L 729.8,337.8 L 735.6,344.5 L 741.4,351.3 L 746.2,358.6 L 749.4,366.9 L 749.8,375.6 L 747.8,384.3 L 745.3,392.7 L 741.9,400.9 L 735.8,407.1 L 727.6,410.3 L 718.8,410.1 L 711.0,406.2 L 705.4,399.4 L 700.7,391.9 L 695.8,384.5 L 690.8,377.2 L 685.9,369.8 L 681.1,362.4 L 675.9,355.2 L 669.8,348.9 L 662.0,344.8 L 653.4,343.3 L 644.5,343.1 L 635.8,341.8 L 628.1,337.5 L 622.4,330.8 L 619.5,322.5 L 617.0,314.0 L 614.5,305.5 L 611.3,297.3 L 605.9,290.3 L 598.9,285.0 L 590.6,282.0 L 581.8,281.2 L 573.0,281.2 L 564.2,280.5 L 556.0,277.1 L 549.1,271.7 L 543.9,264.6 L 541.1,256.2 L 541.3,247.5 L 544.0,239.0 L 546.9,230.7 L 549.8,222.3 L 551.4,213.7 L 550.2,204.9 L 546.5,196.9 L 540.6,190.4 L 533.1,185.8 L 525.1,181.9 L 516.9,178.7 L 508.5,176.0 L 499.7,175.0 L 490.8,174.8 L 482.0,175.3 L 473.4,176.9 L 465.2,180.2 L 457.1,183.9 L 449.3,188.1 L 442.3,193.5 L 436.0,199.6 L 430.2,206.3 L 424.7,213.2 L 419.1,220.1 L 413.6,227.0 L 408.1,234.0 L 402.5,240.8 L 396.2,246.9 L 387.6,248.3 L 378.8,249.2 L 370.0,250.1 L 361.2,250.9 L 352.4,251.8 L 343.6,251.6 L 338.5,245.0 L 336.6,236.3 L 334.6,227.7 L 332.7,219.1 L 330.9,210.4 L 329.0,201.8 L 327.2,193.1 L 325.4,184.4 L 323.6,175.8 L 321.8,167.1 L 319.9,158.5 L 318.3,149.8 L 317.8,141.0 L 319.6,132.3 L 322.7,124.1 L 326.3,115.9 L 329.8,107.8 L 332.2,99.4 L 327.3,92.8 L 319.2,95.2 L 314.2,102.4 L 310.1,110.3 L 305.5,117.8 L 300.7,125.2 L 296.0,132.7 L 291.2,140.2 L 285.6,147.0 L 279.3,153.3 L 272.2,158.5 L 264.5,162.6 L 256.0,165.0 L 247.2,165.9 L 238.3,166.5 L 229.5,166.4 L 220.7,165.5 L 212.0,164.0 L 203.4,162.0 L 195.0,159.3 L 186.5,156.5 L 178.3,153.4 L 170.4,149.4 L 162.8,144.8 L 155.7,139.6 L 149.1,133.7 L 143.2,127.1 L 138.0,120.0 L 133.5,112.4 L 129.7,104.4 L 126.0,96.3 L 122.4,88.3 L 118.7,80.2 L 115.0,72.2 L 111.4,64.1 L 106.3,57.0 L 98.9,52.2 L 90.4,50.1 L 81.5,50.3 L 72.8,51.7 L 64.3,54.3 L 56.7,58.6 L 51.9,65.9 L 50.0,74.5 L 51.4,83.2 L 55.3,91.1 L 60.9,97.9 L 67.4,103.9 L 74.3,109.5 L 81.2,115.0 L 88.3,120.2 L 95.6,125.2 L 103.0,130.0 L 110.5,134.7 L 118.1,139.3 L 125.8,143.7 L 133.5,148.0 L 141.4,152.0 L 149.4,155.7 L 157.5,159.3 L 165.6,162.9 L 173.7,166.4 L 182.1,169.3 L 190.5,172.1 L 198.9,174.8 L 207.3,177.5 L 215.7,180.3 L 224.1,183.1 L 232.5,185.9 L 240.9,188.8 L 249.2,191.7 L 257.6,194.6 L 265.9,197.5 L 274.3,200.3 L 282.7,203.2 L 291.1,206.1 L 299.4,209.0 L 307.8,211.8 L 316.2,214.7 L 324.6,217.4 L 333.0,220.0 L 341.5,222.6 L 350.3,223.6 L 358.9,222.1 L 367.4,219.3 L 375.6,216.3 L 383.7,212.5 L 391.3,208.2 L 398.6,203.1 L 405.6,197.7 L 412.2,191.8 L 418.6,185.8 L 425.0,179.6 L 431.4,173.5 L 437.8,167.4 L 444.2,161.3 L 450.7,155.2 L 457.4,149.5 L 464.3,144.0 L 472.4,142.6 L 479.4,148.0 L 487.3,151.3 L 494.6,146.7 L 501.2,140.9 L 508.8,136.3 L 517.2,133.6 L 526.0,133.4 L 534.7,134.7 L 543.4,136.6 L 551.6,139.9 L 559.2,144.3 L 566.4,149.5 L 573.0,155.3 L 579.2,161.6 L 585.2,168.1 L 591.1,174.8 L 591.1,174.8 L 592.2,176.1 Z"/>
+          <path id="racing-line" d="M 592.2,176.1 L 598.0,182.8 L 603.8,189.5 L 609.5,196.2 L 615.3,203.0 L 621.0,209.7 L 626.8,216.4 L 632.5,223.1 L 638.3,229.9 L 644.0,236.6 L 649.8,243.3 L 655.5,250.0 L 661.2,256.8 L 667.0,263.5 L 672.7,270.3 L 678.4,277.0 L 684.2,283.7 L 689.9,290.5 L 695.6,297.2 L 701.3,304.0 L 707.0,310.8 L 712.7,317.5 L 718.4,324.3 L 724.1,331.1 L 729.8,337.8 L 735.6,344.5 L 741.4,351.3 L 746.2,358.6 L 749.4,366.9 L 749.8,375.6 L 747.8,384.3 L 745.3,392.7 L 741.9,400.9 L 735.8,407.1 L 727.6,410.3 L 718.8,410.1 L 711.0,406.2 L 705.4,399.4 L 700.7,391.9 L 695.8,384.5 L 690.8,377.2 L 685.9,369.8 L 681.1,362.4 L 675.9,355.2 L 669.8,348.9 L 662.0,344.8 L 653.4,343.3 L 644.5,343.1 L 635.8,341.8 L 628.1,337.5 L 622.4,330.8 L 619.5,322.5 L 617.0,314.0 L 614.5,305.5 L 611.3,297.3 L 605.9,290.3 L 598.9,285.0 L 590.6,282.0 L 581.8,281.2 L 573.0,281.2 L 564.2,280.5 L 556.0,277.1 L 549.1,271.7 L 543.9,264.6 L 541.1,256.2 L 541.3,247.5 L 544.0,239.0 L 546.9,230.7 L 549.8,222.3 L 551.4,213.7 L 550.2,204.9 L 546.5,196.9 L 540.6,190.4 L 533.1,185.8 L 525.1,181.9 L 516.9,178.7 L 508.5,176.0 L 499.7,175.0 L 490.8,174.8 L 482.0,175.3 L 473.4,176.9 L 465.2,180.2 L 457.1,183.9 L 449.3,188.1 L 442.3,193.5 L 436.0,199.6 L 430.2,206.3 L 424.7,213.2 L 419.1,220.1 L 413.6,227.0 L 408.1,234.0 L 402.5,240.8 L 396.2,246.9 L 387.6,248.3 L 378.8,249.2 L 370.0,250.1 L 361.2,250.9 L 352.4,251.8 L 343.6,251.6 L 338.5,245.0 L 336.6,236.3 L 334.6,227.7 L 332.7,219.1 L 330.9,210.4 L 329.0,201.8 L 327.2,193.1 L 325.4,184.4 L 323.6,175.8 L 321.8,167.1 L 319.9,158.5 L 318.3,149.8 L 317.8,141.0 L 319.6,132.3 L 322.7,124.1 L 326.3,115.9 L 329.8,107.8 L 332.2,99.4 L 327.3,92.8 L 319.2,95.2 L 314.2,102.4 L 310.1,110.3 L 305.5,117.8 L 300.7,125.2 L 296.0,132.7 L 291.2,140.2 L 285.6,147.0 L 279.3,153.3 L 272.2,158.5 L 264.5,162.6 L 256.0,165.0 L 247.2,165.9 L 238.3,166.5 L 229.5,166.4 L 220.7,165.5 L 212.0,164.0 L 203.4,162.0 L 195.0,159.3 L 186.5,156.5 L 178.3,153.4 L 170.4,149.4 L 162.8,144.8 L 155.7,139.6 L 149.1,133.7 L 143.2,127.1 L 138.0,120.0 L 133.5,112.4 L 129.7,104.4 L 126.0,96.3 L 122.4,88.3 L 118.7,80.2 L 115.0,72.2 L 111.4,64.1 L 106.3,57.0 L 98.9,52.2 L 90.4,50.1 L 81.5,50.3 L 72.8,51.7 L 64.3,54.3 L 56.7,58.6 L 51.9,65.9 L 50.0,74.5 L 51.4,83.2 L 55.3,91.1 L 60.9,97.9 L 67.4,103.9 L 74.3,109.5 L 81.2,115.0 L 88.3,120.2 L 95.6,125.2 L 103.0,130.0 L 110.5,134.7 L 118.1,139.3 L 125.8,143.7 L 133.5,148.0 L 141.4,152.0 L 149.4,155.7 L 157.5,159.3 L 165.6,162.9 L 173.7,166.4 L 182.1,169.3 L 190.5,172.1 L 198.9,174.8 L 207.3,177.5 L 215.7,180.3 L 224.1,183.1 L 232.5,185.9 L 240.9,188.8 L 249.2,191.7 L 257.6,194.6 L 265.9,197.5 L 274.3,200.3 L 282.7,203.2 L 291.1,206.1 L 299.4,209.0 L 307.8,211.8 L 316.2,214.7 L 324.6,217.4 L 333.0,220.0 L 341.5,222.6 L 350.3,223.6 L 358.9,222.1 L 367.4,219.3 L 375.6,216.3 L 383.7,212.5 L 391.3,208.2 L 398.6,203.1 L 405.6,197.7 L 412.2,191.8 L 418.6,185.8 L 425.0,179.6 L 431.4,173.5 L 437.8,167.4 L 444.2,161.3 L 450.7,155.2 L 457.4,149.5 L 464.3,144.0 L 472.4,142.6 L 479.4,148.0 L 487.3,151.3 L 494.6,146.7 L 501.2,140.9 L 508.8,136.3 L 517.2,133.6 L 526.0,133.4 L 534.7,134.7 L 543.4,136.6 L 551.6,139.9 L 559.2,144.3 L 566.4,149.5 L 573.0,155.3 L 579.2,161.6 L 585.2,168.1 L 591.1,174.8 L 591.1,174.8 L 592.2,176.1 Z"/>
+          <g class="car">
+            <ellipse cx="0" cy="0" rx="8" ry="4" fill="var(--racing-red)"/>
+            <ellipse cx="4" cy="0" rx="2.5" ry="1.5" fill="#ff3333"/>
+          </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="scroll-hint" id="scroll-hint">
+            <span class="scroll-hint__text">Scroll to explore</span>
+            <div class="scroll-hint__line"></div>
+          </div>
+        </div>
+
+        <!-- Side Panel for Corner Explanations -->
+        <aside class="scrollytelling-panel" id="scrollytelling-panel">
+          <div class="corner-card" data-corner="s-curves">
+            <h2 class="corner-name">S字カーブ</h2>
+            <p class="corner-desc">鈴鹿の冒頭を飾る高速S字コーナー。左右に切り返しながら下っていく複合コーナーで、リズムとマシンバランスが試される。ここでのミスは後続のセクター全体に響く。</p>
+          </div>
+          <div class="corner-card" data-corner="hairpin">
+            <h2 class="corner-name">ヘアピン</h2>
+            <p class="corner-desc">鈴鹿で最も低速なコーナー。長いストレートの末端で一気に減速し、ほぼ180度ターンする。オーバーテイクの最大のチャンスポイントであり、ブレーキング勝負の舞台。</p>
+          </div>
+          <div class="corner-card" data-corner="spoon">
+            <h2 class="corner-name">スプーン</h2>
+            <p class="corner-desc">二つの左コーナーが連続するスプーンカーブ。高速かつブラインドで、マシンの空力バランスが問われる。出口速度がバックストレートの最高速を左右する重要区間。</p>
+          </div>
+          <div class="corner-card" data-corner="130r">
+            <h2 class="corner-name">130R</h2>
+            <p class="corner-desc">半径130メートルの超高速左コーナー。ほぼ全開で駆け抜ける度胸試し。ダウンフォースへの信頼とドライバーの勇気が試される、鈴鹿を象徴するコーナー。</p>
+          </div>
+        </aside>
+
+        <!-- Scroll arrow shown between corner zooms -->
+        <div class="tour-scroll-arrow" id="tour-scroll-arrow">
+          <span class="tour-scroll-arrow__text">Scroll</span>
+          <svg class="tour-scroll-arrow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div><!-- /.scrollytelling -->
+
+  <!-- APPEAL SECTION -->
+  <section id="appeal" class="section appeal">
+    <h2 class="section-title">WHY <span class="accent">827 MILLION</span><br>ARE HOOKED</h2>
+    <p class="section-subtitle">The numbers behind the world's fastest growing sport</p>
+
+    <div class="appeal-grid">
+      <article class="appeal-card">
+        <svg class="appeal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+        <div class="appeal-stat" data-value="370">0</div>
+        <div class="appeal-unit">KM/H</div>
+        <p class="appeal-label">Top Speed</p>
+        <p class="appeal-detail">0-100 km/h in 2.6 seconds</p>
+      </article>
+
+      <article class="appeal-card">
+        <svg class="appeal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        <div class="appeal-stat" data-value="6">0</div>
+        <div class="appeal-unit">G-FORCE</div>
+        <p class="appeal-label">Cornering Load</p>
+        <p class="appeal-detail">350kg felt at 70kg body weight</p>
+      </article>
+
+      <article class="appeal-card">
+        <svg class="appeal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <div class="appeal-stat" data-value="50">0</div>
+        <div class="appeal-unit">% EFFICIENCY</div>
+        <p class="appeal-label">Thermal Efficiency</p>
+        <p class="appeal-detail">Road cars average just 25%</p>
+      </article>
+
+      <article class="appeal-card">
+        <svg class="appeal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <div class="appeal-stat" data-value="7">0</div>
+        <div class="appeal-unit">MILLION</div>
+        <p class="appeal-label">Live Attendance 2025</p>
+        <p class="appeal-detail">Record-breaking, 24 races globally</p>
+      </article>
+
+      <article class="appeal-card">
+        <svg class="appeal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M23 6l-9.5 9.5-5-5L1 18"/>
+          <path d="M17 6h6v6"/>
+        </svg>
+        <div class="appeal-stat" data-value="90" data-prefix="+">0</div>
+        <div class="appeal-unit">MILLION</div>
+        <p class="appeal-label">New Fans in 2024</p>
+        <p class="appeal-detail">12% year-over-year growth</p>
+      </article>
+
+      <article class="appeal-card">
+        <svg class="appeal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <div class="appeal-stat" data-value="42">0</div>
+        <div class="appeal-unit">% UNDER 35</div>
+        <p class="appeal-label">Young Audience</p>
+        <p class="appeal-detail">3 in 4 new fans are women</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- TRIVIA SECTION -->
+  <section id="trivia" class="section trivia">
+    <h2 class="section-title">DID YOU <span class="accent">KNOW?</span></h2>
+    <p class="section-subtitle">Surprising facts from the world of Formula 1</p>
+
+    <div class="trivia-container">
+      <article class="trivia-card">
+        <div class="trivia-number">&lt;5s</div>
+        <div class="trivia-content">
+          <p class="trivia-text">An F1 car can accelerate from 0 to 100 km/h and brake back to 0 in under 5 seconds</p>
+          <p class="trivia-detail">Acceleration + Deceleration combined</p>
+        </div>
+      </article>
+
+      <article class="trivia-card">
+        <div class="trivia-number">1,200°C</div>
+        <div class="trivia-content">
+          <p class="trivia-text">Brake discs glow red-hot, reaching temperatures comparable to volcanic lava</p>
+          <p class="trivia-detail">Carbon-ceramic braking system</p>
+        </div>
+      </article>
+
+      <article class="trivia-card">
+        <div class="trivia-number">3kg</div>
+        <div class="trivia-content">
+          <p class="trivia-text">Drivers lose up to 3 kilograms of body weight during a single Grand Prix</p>
+          <p class="trivia-detail">Cockpit temperatures exceed 50°C</p>
+        </div>
+      </article>
+
+      <article class="trivia-card">
+        <div class="trivia-number">1.83s</div>
+        <div class="trivia-content">
+          <p class="trivia-text">The fastest pit stop ever recorded – changing all four tires in under 2 seconds</p>
+          <p class="trivia-detail">Red Bull Racing, 2019</p>
+        </div>
+      </article>
+
+      <article class="trivia-card">
+        <div class="trivia-number">20+</div>
+        <div class="trivia-content">
+          <p class="trivia-text">The steering wheel has over 20 buttons and switches, costing around $50,000 each</p>
+          <p class="trivia-detail">Fully customizable for each driver</p>
+        </div>
+      </article>
+
+      <article class="trivia-card">
+        <div class="trivia-number">300+</div>
+        <div class="trivia-content">
+          <p class="trivia-text">Over 300 sensors monitor every aspect of the car, generating 1.5TB of data per race</p>
+          <p class="trivia-detail">Real-time telemetry analysis</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- RULES SECTION -->
+  <section id="rules" class="section rules">
+    <h2 class="section-title">THE FUTURE<br><span class="accent">2026 REGULATIONS</span></h2>
+    <p class="section-subtitle">Revolutionary changes transforming Formula 1</p>
+
+    <div class="rules-grid">
+      <article class="rule-card rule-card--featured">
+        <div class="power-chart" id="power-chart">
+          <svg viewBox="0 0 100 100">
+            <circle class="power-chart__bg" cx="50" cy="50" r="45"/>
+            <circle class="power-chart__ice" cx="50" cy="50" r="45"/>
+            <circle class="power-chart__electric" cx="50" cy="50" r="45"/>
+          </svg>
+          <div class="power-chart__center">
+            <span class="power-chart__label">Power Split</span>
+            <span class="power-chart__value"><span id="ice-pct">50</span>/<span id="elec-pct">50</span></span>
+          </div>
+        </div>
+        <div>
+          <div class="rule-header">
+            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <h3 class="rule-title">POWER UNIT REVOLUTION</h3>
+          </div>
+          <p class="rule-content">The 2026 engines split power equally between ICE and electric motors – up from just 20% electric. The complex MGU-H is removed, making engines simpler and cheaper. Electric output triples from 120kW to 350kW.</p>
+          <div class="rule-stats">
+            <div class="rule-stat">
+              <div class="rule-stat__value">350kW</div>
+              <div class="rule-stat__label">Electric Power</div>
+            </div>
+            <div class="rule-stat">
+              <div class="rule-stat__value">No MGU-H</div>
+              <div class="rule-stat__label">Simplified</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <div class="rule-header">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/>
+          </svg>
+          <h3 class="rule-title">ACTIVE AERO</h3>
+        </div>
+        <p class="rule-content">Movable front and rear wing elements replace DRS. X-Mode for overtaking, Z-Mode for efficiency. More tactical racing with driver-controlled aerodynamics.</p>
+        <div class="rule-stats">
+          <div class="rule-stat">
+            <div class="rule-stat__value">X-Mode</div>
+            <div class="rule-stat__label">Overtaking</div>
+          </div>
+          <div class="rule-stat">
+            <div class="rule-stat__value">Z-Mode</div>
+            <div class="rule-stat__label">Efficiency</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <div class="rule-header">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+          </svg>
+          <h3 class="rule-title">LIGHTER & SMALLER</h3>
+        </div>
+        <p class="rule-content">Cars shed 30kg (768kg minimum), become 10cm narrower, and carry 40kg less fuel. More agile machines designed for closer racing.</p>
+        <div class="rule-stats">
+          <div class="rule-stat">
+            <div class="rule-stat__value">-30kg</div>
+            <div class="rule-stat__label">Weight</div>
+          </div>
+          <div class="rule-stat">
+            <div class="rule-stat__value">-10cm</div>
+            <div class="rule-stat__label">Width</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <div class="rule-header">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          <h3 class="rule-title">SUSTAINABLE FUEL</h3>
+        </div>
+        <p class="rule-content">100% sustainable fuel made from carbon capture or sustainable feedstocks. F1 targets net-zero carbon by 2030 while maintaining peak performance.</p>
+        <div class="rule-stats">
+          <div class="rule-stat">
+            <div class="rule-stat__value">100%</div>
+            <div class="rule-stat__label">Sustainable</div>
+          </div>
+          <div class="rule-stat">
+            <div class="rule-stat__value">2030</div>
+            <div class="rule-stat__label">Net Zero Goal</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TEAMS SECTION -->
+  <section id="teams" class="section teams">
+    <h2 class="section-title">11 TEAMS<br><span class="accent">22 DRIVERS</span></h2>
+    <p class="section-subtitle">The 2026 Formula 1 Grid</p>
+
+    <div class="teams-grid">
+      <article class="team-card" style="--team-color: var(--team-redbull)">
+        <h3 class="team-name">RED BULL RACING</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">1</span><span class="driver__name">Max Verstappen</span></div>
+          <div class="driver"><span class="driver__number">22</span><span class="driver__name">Isack Hadjar</span></div>
+        </div>
+      </article>
+
+      <article class="team-card" style="--team-color: var(--team-ferrari)">
+        <h3 class="team-name">FERRARI</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">16</span><span class="driver__name">Charles Leclerc</span></div>
+          <div class="driver"><span class="driver__number">44</span><span class="driver__name">Lewis Hamilton</span></div>
+        </div>
+      </article>
+
+      <article class="team-card" style="--team-color: var(--team-mercedes)">
+        <h3 class="team-name">MERCEDES</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">63</span><span class="driver__name">George Russell</span></div>
+          <div class="driver"><span class="driver__number">12</span><span class="driver__name">Kimi Antonelli</span></div>
+        </div>
+      </article>
+
+      <article class="team-card" style="--team-color: var(--team-mclaren)">
+        <h3 class="team-name">MCLAREN</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">4</span><span class="driver__name">Lando Norris</span></div>
+          <div class="driver"><span class="driver__number">81</span><span class="driver__name">Oscar Piastri</span></div>
+        </div>
+      </article>
+
+      <article class="team-card" style="--team-color: var(--team-aston)">
+        <h3 class="team-name">ASTON MARTIN</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">14</span><span class="driver__name">Fernando Alonso</span></div>
+          <div class="driver"><span class="driver__number">18</span><span class="driver__name">Lance Stroll</span></div>
+        </div>
+      </article>
+
+      <article class="team-card" style="--team-color: var(--team-alpine)">
+        <h3 class="team-name">ALPINE</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">10</span><span class="driver__name">Pierre Gasly</span></div>
+          <div class="driver"><span class="driver__number">43</span><span class="driver__name">Franco Colapinto</span></div>
+        </div>
+      </article>
+
+      <article class="team-card" style="--team-color: var(--team-williams)">
+        <h3 class="team-name">WILLIAMS</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">23</span><span class="driver__name">Alex Albon</span></div>
+          <div class="driver"><span class="driver__number">55</span><span class="driver__name">Carlos Sainz</span></div>
+        </div>
+      </article>
+
+      <article class="team-card" style="--team-color: var(--team-haas)">
+        <h3 class="team-name">HAAS</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">87</span><span class="driver__name">Oliver Bearman</span></div>
+          <div class="driver"><span class="driver__number">31</span><span class="driver__name">Esteban Ocon</span></div>
+        </div>
+      </article>
+
+      <article class="team-card" style="--team-color: var(--team-rb)">
+        <h3 class="team-name">RACING BULLS</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">30</span><span class="driver__name">Liam Lawson</span></div>
+          <div class="driver"><span class="driver__number">22</span><span class="driver__name">Arvid Lindblad</span></div>
+        </div>
+      </article>
+
+      <article class="team-card" style="--team-color: var(--team-sauber)">
+        <h3 class="team-name">AUDI (SAUBER)</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">27</span><span class="driver__name">Nico Hulkenberg</span></div>
+          <div class="driver"><span class="driver__number">5</span><span class="driver__name">Gabriel Bortoleto</span></div>
+        </div>
+      </article>
+
+      <article class="team-card team-card--new" style="--team-color: var(--team-cadillac)">
+        <span class="team-badge">NEW 2026</span>
+        <h3 class="team-name">CADILLAC F1</h3>
+        <div class="team-drivers">
+          <div class="driver"><span class="driver__number">11</span><span class="driver__name">Sergio Perez</span></div>
+          <div class="driver"><span class="driver__number">77</span><span class="driver__name">Valtteri Bottas</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="site-footer" data-static="true">
+    <button class="back-to-top" id="back-to-top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 15l-6-6-6 6"/>
+      </svg>
+      Back to Top
+    </button>
+    <p class="footer-credits">
+      Data sources: <a href="https://formula1.com" target="_blank">Formula1.com</a> •
+      Circuit data: TUMFTM Racetrack Database •
+      Built with <a href="https://animejs.com" target="_blank">anime.js</a>
+    </p>
+  </footer>
+
+  <!-- Countdown Timer Script -->
+  <script>
+    (function() {
+      // 2026 Japanese Grand Prix - March 29, 2026 at 14:00 JST (UTC+9)
+      // Convert to UTC: 14:00 JST = 05:00 UTC
+      const raceDate = new Date('2026-03-29T05:00:00Z');
+
+      const daysEl = document.querySelector('[data-unit="days"]');
+      const hoursEl = document.querySelector('[data-unit="hours"]');
+      const minutesEl = document.querySelector('[data-unit="minutes"]');
+      const secondsEl = document.querySelector('[data-unit="seconds"]');
+      const scrollHint = document.getElementById('countdown-scroll-hint');
+      const countdownIntro = document.getElementById('countdown-intro');
+
+      // Add countdown-active class initially
+      document.body.classList.add('countdown-active');
+
+      function updateCountdown() {
+        const now = new Date();
+        const diff = raceDate - now;
+
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsEl.textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      // Initial update
+      updateCountdown();
+
+      // Update every second
+      setInterval(updateCountdown, 1000);
+
+      // Show scroll hint after 5 seconds
+      setTimeout(() => {
+        scrollHint.classList.add('is-visible');
+      }, 5000);
+
+      // Show UI elements when scrolled past countdown
+      function handleScroll() {
+        const countdownBottom = countdownIntro.getBoundingClientRect().bottom;
+        if (countdownBottom < window.innerHeight * 0.5) {
+          document.body.classList.remove('countdown-active');
+        } else {
+          document.body.classList.add('countdown-active');
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    })();
+  </script>
+
+  <!-- Scrollytelling Script -->
+  <script>
+    (function() {
+      const scrollytelling = document.getElementById('scrollytelling');
+      const circuitSvg = document.getElementById('circuit-svg');
+      const panel = document.getElementById('scrollytelling-panel');
+
+      const scrollArrow = document.getElementById('tour-scroll-arrow');
+
+      if (!scrollytelling || !circuitSvg || !panel) return;
+
+      const fullViewBox = [0, 0, 800, 500];
+      const zoomedTransform = { rotateX: 20, rotateY: 10, rotateZ: 2, scale: 1.15 };
+      const initialTransform = { rotateX: 0, rotateY: 0, rotateZ: 0, scale: 1 };
+
+      // Corner sequence — shared zoom dimensions (340×300), only center differs
+      const corners = [
+        { id: 's-curves', viewBox: [400, 100, 340, 300] },
+        { id: 'hairpin',  viewBox: [155, -42, 340, 300] },
+        { id: 'spoon',    viewBox: [-40, -30, 340, 300] },
+        { id: '130r',     viewBox: [260, 35, 340, 300] },
+      ];
+
+      // Phase layout: intro 8% | 4 corners × 20% each = 80% | outro 12%
+      const INTRO_END = 0.08;
+      const CORNER_DURATION = 0.20;
+      const OUTRO_START = INTRO_END + corners.length * CORNER_DURATION;
+      // Within each corner phase: zoom-in 35% | hold 30% | zoom-out 35%
+      const ZOOM_IN = 0.35;
+      const HOLD = 0.30;
+
+      // Collect DOM refs
+      const highlights = {};
+      const cards = {};
+      corners.forEach(c => {
+        highlights[c.id] = circuitSvg.querySelector(`.corner-highlight[data-corner="${c.id}"]`);
+        cards[c.id] = panel.querySelector(`.corner-card[data-corner="${c.id}"]`);
+      });
+
+      // Interpolation helpers
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function lerpViewBox(from, to, t) { return from.map((v, i) => lerp(v, to[i], t)); }
+      function lerpTransform(from, to, t) {
+        return {
+          rotateX: lerp(from.rotateX, to.rotateX, t),
+          rotateY: lerp(from.rotateY, to.rotateY, t),
+          rotateZ: lerp(from.rotateZ, to.rotateZ, t),
+          scale: lerp(from.scale, to.scale, t)
+        };
+      }
+
+      function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+      function easeInOutQuart(t) {
+        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      }
+
+      function setViewBox(vb) {
+        circuitSvg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' '));
+      }
+
+      function setTransform(t) {
+        circuitSvg.style.transform =
+          `rotateX(${t.rotateX}deg) rotateY(${t.rotateY}deg) rotateZ(${t.rotateZ}deg) scale(${t.scale})`;
+      }
+
+      function setActiveCorner(id) {
+        corners.forEach(c => {
+          const on = c.id === id;
+          if (highlights[c.id]) highlights[c.id].classList.toggle('is-active', on);
+          if (cards[c.id]) cards[c.id].classList.toggle('is-active', on);
+        });
+      }
+
+      function clearActive() {
+        corners.forEach(c => {
+          if (highlights[c.id]) highlights[c.id].classList.remove('is-active');
+          if (cards[c.id]) cards[c.id].classList.remove('is-active');
+        });
+      }
+
+      let currentProgress = 0;
+      let targetProgress = 0;
+
+      function updateScroll() {
+        const rect = scrollytelling.getBoundingClientRect();
+        const scrollyTop = -rect.top;
+        const scrollyHeight = scrollytelling.offsetHeight - window.innerHeight;
+        targetProgress = Math.max(0, Math.min(1, scrollyTop / scrollyHeight));
+      }
+
+      function animate() {
+        currentProgress += (targetProgress - currentProgress) * 0.08;
+        const p = currentProgress;
+
+        if (p < INTRO_END || p >= OUTRO_START) {
+          // Intro or Outro — full view, no highlights
+          setViewBox(fullViewBox);
+          setTransform(initialTransform);
+          scrollytelling.classList.remove('is-zoomed');
+          scrollytelling.classList.remove('is-touring');
+          document.body.classList.remove('is-touring');
+          panel.classList.remove('is-visible');
+          if (scrollArrow) scrollArrow.classList.remove('is-visible');
+          clearActive();
+        } else {
+          // Keep texts and global UI hidden throughout the entire corner tour
+          scrollytelling.classList.add('is-touring');
+          document.body.classList.add('is-touring');
+          // Determine which corner phase we're in
+          const cornerProgress = p - INTRO_END;
+          const idx = Math.min(Math.floor(cornerProgress / CORNER_DURATION), corners.length - 1);
+          const corner = corners[idx];
+          const phaseLocal = (cornerProgress - idx * CORNER_DURATION) / CORNER_DURATION;
+
+          setActiveCorner(corner.id);
+
+          if (phaseLocal < ZOOM_IN) {
+            // Zoom in
+            const t = easeOutQuart(phaseLocal / ZOOM_IN);
+            setViewBox(lerpViewBox(fullViewBox, corner.viewBox, t));
+            setTransform(lerpTransform(initialTransform, zoomedTransform, t));
+            scrollytelling.classList.add('is-zoomed');
+            panel.classList.remove('is-visible');
+            if (scrollArrow) scrollArrow.classList.remove('is-visible');
+          } else if (phaseLocal < ZOOM_IN + HOLD) {
+            // Hold
+            setViewBox(corner.viewBox);
+            setTransform(zoomedTransform);
+            scrollytelling.classList.add('is-zoomed');
+            panel.classList.add('is-visible');
+            if (scrollArrow) scrollArrow.classList.remove('is-visible');
+          } else {
+            // Zoom out
+            const t = easeInOutQuart((phaseLocal - ZOOM_IN - HOLD) / (1 - ZOOM_IN - HOLD));
+            setViewBox(lerpViewBox(corner.viewBox, fullViewBox, t));
+            setTransform(lerpTransform(zoomedTransform, initialTransform, t));
+            if (t < 0.7) {
+              scrollytelling.classList.add('is-zoomed');
+            } else {
+              scrollytelling.classList.remove('is-zoomed');
+            }
+            panel.classList.remove('is-visible');
+            // Show scroll arrow once zoomed out enough (not on last corner)
+            if (scrollArrow) {
+              const isLast = idx === corners.length - 1;
+              scrollArrow.classList.toggle('is-visible', t > 0.6 && !isLast);
+            }
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+      animate();
+    })();
+  </script>
+
+  <script type="module">
+    import { animate, stagger, svg } from 'https://esm.sh/animejs';
+
+    // ==================== CONFIGURATION ====================
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ==================== HERO SECTION ====================
+    // Note: Hero rotation is now replaced by scrollytelling viewBox animation
+    // Car animation is paused during scrollytelling for cleaner zoomed view
+
+    if (!prefersReducedMotion) {
+      // Car animation - keep but will be less visible during zoom
+      animate('.car', {
+        ease: 'linear',
+        duration: 18000,
+        loop: true,
+        ...svg.createMotionPath('#racing-line')
+      });
+
+      // Racing line draw
+      animate(svg.createDrawable('#racing-line'), {
+        draw: '0 1',
+        ease: 'linear',
+        duration: 18000,
+        loop: true
+      });
+    }
+
+    // ==================== SCROLL ANIMATIONS ====================
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -10% 0px'
+    };
+
+    // Appeal cards animation
+    const appealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const cards = entry.target.querySelectorAll('.appeal-card');
+          animate(cards, {
+            opacity: [0, 1],
+            translateY: [40, 0],
+            delay: stagger(100),
+            duration: 600,
+            easing: 'easeOutQuart'
+          });
+
+          // Animate numbers with vanilla JS for reliability
+          cards.forEach(card => {
+            const stat = card.querySelector('.appeal-stat');
+            const target = parseInt(stat.dataset.value);
+            const prefix = stat.dataset.prefix || '';
+            const duration = 5000;
+            const startTime = performance.now();
+
+            const animateCounter = (currentTime) => {
+              const elapsed = currentTime - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              // easeOutExpo - fast start, dramatic slowdown at end
+              const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+              const current = Math.round(eased * target);
+              stat.textContent = prefix + current;
+
+              if (progress < 1) {
+                requestAnimationFrame(animateCounter);
+              }
+            };
+            requestAnimationFrame(animateCounter);
+          });
+
+          appealObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const appealSection = document.querySelector('.appeal-grid');
+    if (appealSection) appealObserver.observe(appealSection);
+
+    // Trivia cards animation
+    const triviaObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const cards = entry.target.querySelectorAll('.trivia-card');
+          animate(cards, {
+            opacity: [0, 1],
+            translateX: [-40, 0],
+            delay: stagger(150),
+            duration: 700,
+            easing: 'easeOutQuart'
+          });
+          triviaObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const triviaContainer = document.querySelector('.trivia-container');
+    if (triviaContainer) triviaObserver.observe(triviaContainer);
+
+    // Rules cards animation
+    const rulesObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const cards = entry.target.querySelectorAll('.rule-card');
+          animate(cards, {
+            opacity: [0, 1],
+            translateY: [40, 0],
+            delay: stagger(150),
+            duration: 600,
+            easing: 'easeOutQuart'
+          });
+
+          // Power chart animation
+          const iceCircle = document.querySelector('.power-chart__ice');
+          const elecCircle = document.querySelector('.power-chart__electric');
+
+          if (iceCircle && elecCircle) {
+            const circumference = 2 * Math.PI * 45; // ~283
+            setTimeout(() => {
+              iceCircle.style.strokeDasharray = `${circumference * 0.5} ${circumference}`;
+              elecCircle.style.strokeDasharray = `${circumference * 0.5} ${circumference}`;
+              elecCircle.style.strokeDashoffset = `-${circumference * 0.5}`;
+            }, 300);
+          }
+
+          rulesObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const rulesGrid = document.querySelector('.rules-grid');
+    if (rulesGrid) rulesObserver.observe(rulesGrid);
+
+    // Teams cards animation
+    const teamsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const cards = entry.target.querySelectorAll('.team-card');
+          animate(cards, {
+            opacity: [0, 1],
+            scale: [0.9, 1],
+            delay: stagger(60, { grid: [4, 3], from: 'center' }),
+            duration: 500,
+            easing: 'easeOutQuart'
+          });
+
+          // Special animation for Cadillac
+          setTimeout(() => {
+            const cadillac = document.querySelector('.team-card--new');
+            if (cadillac) {
+              animate(cadillac, {
+                boxShadow: [
+                  '0 0 0 0 rgba(201, 176, 55, 0.4)',
+                  '0 0 0 15px rgba(201, 176, 55, 0)',
+                  '0 0 0 0 rgba(201, 176, 55, 0)'
+                ],
+                duration: 1000,
+                loop: 2,
+                easing: 'easeOutQuad'
+              });
+            }
+          }, 800);
+
+          teamsObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const teamsGrid = document.querySelector('.teams-grid');
+    if (teamsGrid) teamsObserver.observe(teamsGrid);
+
+    // ==================== NAVIGATION ====================
+    const navDots = document.querySelectorAll('.nav-dot');
+    const sections = document.querySelectorAll('.section');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const index = Array.from(sections).indexOf(entry.target);
+          navDots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    // Back to top
+    document.getElementById('back-to-top')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+  <script type="module" src="/scripts/base-layout.js"></script>
+</body>
+</html>

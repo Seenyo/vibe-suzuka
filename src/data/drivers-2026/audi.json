@@ -1,0 +1,126 @@
+﻿{
+  "team": "Audi",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "nico-hulkenberg",
+      "name": { "en": "Nico Hulkenberg", "ja": "ニコ・ヒュルケンベルグ" },
+      "team": "Audi",
+      "role": "driver",
+      "nationality": "Germany",
+      "birth_date": "1987-08-19",
+      "age": 38,
+      "debut_year": 2010,
+      "career_stage": "veteran",
+      "driving_style": "balanced",
+      "race_strengths": ["qualifying", "race_pace", "technical_feedback"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "methodical", "focused"],
+      "fan_appeal": ["experienced_anchor", "qualifying_ace", "team_builder"],
+      "notable_traits": "開発と一発の速さを両立する“土台型”のエンジニアリング・ドライバー。",
+      "career_highlights": [
+        "2009年GP2シリーズ王者",
+        "2010年ブラジルGPでポールポジション獲得",
+        "2015年ル・マン24時間レース総合優勝"
+      ],
+      "trivia": [
+        "F1史上屈指の“代役力”で複数チームの緊急参戦を成功させた",
+        "ニックネームは“ハルク”として親しまれている"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "veteran",
+      "communication_tone": "technical",
+      "offtrack_identity": "team_builder",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "balanced",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "comeback",
+        "values": "teamwork"
+      },
+      "match_tags": ["experienced", "technical", "steady", "qualifying_ace"]
+    },
+    {
+      "id": "gabriel-bortoleto",
+      "name": { "en": "Gabriel Bortoleto", "ja": "ガブリエル・ボルトレート" },
+      "team": "Audi",
+      "role": "driver",
+      "nationality": "Brazil",
+      "birth_date": "2004-10-14",
+      "age": 21,
+      "debut_year": 2025,
+      "career_stage": "early",
+      "driving_style": "smooth",
+      "race_strengths": ["consistency", "racecraft", "tyre_management"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "determined", "analytical"],
+      "fan_appeal": ["future_star", "brazilian_hope", "back_to_back_champion"],
+      "notable_traits": "落ち着いた判断と着実なポイント積み上げで成長する“積み上げ型”。",
+      "career_highlights": [
+        "2023年FIA F3王者",
+        "2024年FIA F2王者",
+        "2025年にF1デビューし、ブラジル人フル参戦ドライバーとして復活"
+      ],
+      "trivia": [
+        "F3とF2を連続制覇し、評価を一気に引き上げた",
+        "ブラジル出身の次世代エースとして期待を集めている"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "calm",
+      "communication_tone": "calm",
+      "offtrack_identity": "national_pioneer",
+      "consistency_profile": "developing",
+      "pressure_performance": "developing",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "academy_rise",
+        "values": "composure"
+      },
+      "match_tags": ["future_star", "consistent", "brazilian_hope", "academy"]
+    },
+    {
+      "id": "emma-felbermayr",
+      "name": { "en": "Emma Felbermayr", "ja": "エマ・フェルバーマイヤー" },
+      "team": "Audi",
+      "role": "academy",
+      "nationality": "Austria",
+      "birth_date": "2007-01-27",
+      "age": 18,
+      "debut_year": 0,
+      "career_stage": "rookie",
+      "driving_style": "smooth",
+      "race_strengths": ["learning_curve", "technical_feedback", "consistency"],
+      "risk_profile": "low",
+      "personality_keywords": ["calm", "disciplined", "curious"],
+      "fan_appeal": ["academy_star", "future_potential", "rising_talent"],
+      "notable_traits": "将来のF1を見据えて育成される、キック・ザウバー育成の新星。",
+      "career_highlights": [
+        "2025年にKick SauberからF1 Academyに参戦",
+        "ART Grand Prix所属でF1 Academyを戦う",
+        "ザウバーの育成ドライバーとして起用"
+      ],
+      "trivia": [
+        "F4の上位カテゴリーに向けたステップとしてF1 Academyを戦っている",
+        "ザウバー育成の女性ドライバーとして注目を集めている"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "calm",
+      "communication_tone": "calm",
+      "offtrack_identity": "academy_focus",
+      "consistency_profile": "developing",
+      "pressure_performance": "unknown",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "academy_rise",
+        "values": "learning"
+      },
+      "match_tags": ["academy", "future_prospect", "rising_talent", "long_term"]
+    }
+  ]
+}

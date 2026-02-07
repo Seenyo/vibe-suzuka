@@ -1,0 +1,126 @@
+﻿{
+  "team": "Cadillac",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "valtteri-bottas",
+      "name": { "en": "Valtteri Bottas", "ja": "バルテリ・ボッタス" },
+      "team": "Cadillac",
+      "role": "driver",
+      "nationality": "Finland",
+      "birth_date": "1989-08-28",
+      "age": 36,
+      "debut_year": 2013,
+      "career_stage": "veteran",
+      "driving_style": "balanced",
+      "race_strengths": ["qualifying", "race_pace", "technical_feedback"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "methodical", "focused"],
+      "fan_appeal": ["race_winner", "experienced_anchor", "new_team_builder"],
+      "notable_traits": "開発と安定感でチームの土台を作れる“実務型エース”。",
+      "career_highlights": [
+        "F1通算10勝",
+        "2019年と2020年にドライバーズランキング2位",
+        "2026年にCadillacのレースドライバーとしてF1復帰"
+      ],
+      "trivia": [
+        "周冠宇とはアルファロメオ／キック・ザウバーで同僚だった",
+        "Cadillacの参戦初年度に経験豊富なラインアップの一角として指名された"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "veteran",
+      "communication_tone": "technical",
+      "offtrack_identity": "team_builder",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "balanced",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "comeback",
+        "values": "teamwork"
+      },
+      "match_tags": ["experienced", "technical", "steady", "builder"]
+    },
+    {
+      "id": "sergio-perez",
+      "name": { "en": "Sergio Perez", "ja": "セルジオ・ペレス" },
+      "team": "Cadillac",
+      "role": "driver",
+      "nationality": "Mexico",
+      "birth_date": "1990-01-26",
+      "age": 35,
+      "debut_year": 2011,
+      "career_stage": "veteran",
+      "driving_style": "aggressive",
+      "race_strengths": ["tyre_management", "racecraft", "defending"],
+      "risk_profile": "medium",
+      "personality_keywords": ["tenacious", "competitive", "confident"],
+      "fan_appeal": ["race_winner", "fan_favorite", "late_bloom"],
+      "notable_traits": "粘り強いタイヤ運用と勝負所の判断でレースを動かす“実戦派”。",
+      "career_highlights": [
+        "F1通算6勝",
+        "レッドブルでチーム選手権2度に貢献",
+        "2026年にCadillacのレースドライバーとしてF1復帰"
+      ],
+      "trivia": [
+        "F1初勝利は2020年サヒールGP",
+        "Cadillacの2026年ラインアップ発表は2025年夏に行われた"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "fiery",
+      "communication_tone": "direct",
+      "offtrack_identity": "fan_favorite",
+      "consistency_profile": "steady",
+      "pressure_performance": "clutch",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "late_bloom",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["tyre_saver", "fighter", "race_winner", "clutch"]
+    },
+    {
+      "id": "zhou-guanyu",
+      "name": { "en": "Zhou Guanyu", "ja": "周冠宇" },
+      "team": "Cadillac",
+      "role": "reserve",
+      "nationality": "China",
+      "birth_date": "1999-05-30",
+      "age": 26,
+      "debut_year": 2022,
+      "career_stage": "prime",
+      "driving_style": "smooth",
+      "race_strengths": ["consistency", "technical_feedback", "racecraft"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "polite", "focused"],
+      "fan_appeal": ["first_chinese_f1_driver", "technical_support", "global_icon"],
+      "notable_traits": "実戦経験と開発力を兼ね備えた“実務型リザーブ”。",
+      "career_highlights": [
+        "2026年Cadillacのリザーブドライバーに就任",
+        "2022年バーレーンGPのデビュー戦でポイント獲得",
+        "2024年カタールGPでチーム唯一のポイントを獲得"
+      ],
+      "trivia": [
+        "中国初で唯一のF1ドライバーとして歴史を作った",
+        "2025年はフェラーリのリザーブとしてTPCやシミュレーターに参加した"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "calm",
+      "communication_tone": "calm",
+      "offtrack_identity": "global_ambassador",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "global_icon",
+        "values": "engineering_focus"
+      },
+      "match_tags": ["reserve", "technical", "global_icon", "steady"]
+    }
+  ]
+}

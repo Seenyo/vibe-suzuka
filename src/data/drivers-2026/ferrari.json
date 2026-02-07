@@ -1,0 +1,126 @@
+﻿{
+  "team": "Ferrari",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "charles-leclerc",
+      "name": { "en": "Charles Leclerc", "ja": "シャルル・ルクレール" },
+      "team": "Ferrari",
+      "role": "driver",
+      "nationality": "Monaco",
+      "birth_date": "1997-10-16",
+      "age": 28,
+      "debut_year": 2018,
+      "career_stage": "prime",
+      "driving_style": "aggressive",
+      "race_strengths": ["qualifying", "race_pace", "overtaking"],
+      "risk_profile": "medium",
+      "personality_keywords": ["intense", "analytical", "competitive"],
+      "fan_appeal": ["ferrari_star", "qualifying_ace", "home_hero"],
+      "notable_traits": "一発の速さと攻めのラインでレースの流れを変えられるタイプ。",
+      "career_highlights": [
+        "F1通算8勝",
+        "FIA F3とFIA F2を連続制覇",
+        "2026年もフェラーリのレースドライバーとして継続"
+      ],
+      "trivia": [
+        "ジュール・ビアンキと家族ぐるみで親交があった",
+        "2019年にフェラーリ加入初年度から複数のポールポジションを記録"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "fiery",
+      "communication_tone": "direct",
+      "offtrack_identity": "monaco_hero",
+      "consistency_profile": "medium",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "home_hero",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["qualifying_ace", "home_hero", "attacking", "ferrari"]
+    },
+    {
+      "id": "lewis-hamilton",
+      "name": { "en": "Lewis Hamilton", "ja": "ルイス・ハミルトン" },
+      "team": "Ferrari",
+      "role": "driver",
+      "nationality": "United Kingdom",
+      "birth_date": "1985-01-07",
+      "age": 41,
+      "debut_year": 2007,
+      "career_stage": "veteran",
+      "driving_style": "balanced",
+      "race_strengths": ["racecraft", "wet_weather", "overtaking"],
+      "risk_profile": "medium",
+      "personality_keywords": ["charismatic", "driven", "resilient"],
+      "fan_appeal": ["seven_time_champion", "record_wins", "global_icon"],
+      "notable_traits": "経験と勝負勘で流れを引き寄せる、現代F1の象徴的存在。",
+      "career_highlights": [
+        "F1世界王者7回",
+        "F1通算105勝",
+        "2025年にフェラーリへ加入し、2026年も継続参戦"
+      ],
+      "trivia": [
+        "2007年のルーキーイヤーで開幕9戦連続表彰台を記録",
+        "F1史上初の黒人ドライバーとしてデビューした"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "legend",
+      "communication_tone": "calm",
+      "offtrack_identity": "global_ambassador",
+      "consistency_profile": "steady",
+      "pressure_performance": "clutch",
+      "preference_axes": {
+        "style": "balanced",
+        "mindset": "strategic",
+        "image": "cool",
+        "story": "legend",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["legend", "global_icon", "wet_master", "clutch"]
+    },
+    {
+      "id": "antonio-giovinazzi",
+      "name": { "en": "Antonio Giovinazzi", "ja": "アントニオ・ジョビナッツィ" },
+      "team": "Ferrari",
+      "role": "reserve",
+      "nationality": "Italy",
+      "birth_date": "1993-12-14",
+      "age": 32,
+      "debut_year": 2017,
+      "career_stage": "prime",
+      "driving_style": "smooth",
+      "race_strengths": ["technical_feedback", "consistency", "racecraft"],
+      "risk_profile": "medium",
+      "personality_keywords": ["calm", "disciplined", "technical"],
+      "fan_appeal": ["le_mans_winner", "reserve_specialist", "local_hero"],
+      "notable_traits": "WECとF1を跨いでフェラーリを支える“実務型リザーブ”。",
+      "career_highlights": [
+        "2023年ル・マン24時間レース総合優勝（Ferrari 499P）",
+        "2025年にフェラーリと複数年契約を更新しF1リザーブ継続",
+        "WECハイパーカーでフェラーリの開発と戦績に貢献"
+      ],
+      "trivia": [
+        "2017年にF1代役デビューを果たし、その後2019-2021年にフル参戦",
+        "フェラーリのワークス体制復帰を飾ったル・マン勝利の立役者"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "calm",
+      "communication_tone": "technical",
+      "offtrack_identity": "endurance_winner",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "smooth",
+        "mindset": "strategic",
+        "image": "stoic",
+        "story": "team_support",
+        "values": "engineering_focus"
+      },
+      "match_tags": ["reserve", "technical", "le_mans_winner", "steady"]
+    }
+  ]
+}

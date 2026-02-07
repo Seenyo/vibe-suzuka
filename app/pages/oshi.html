@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 2026</title>
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body data-page="oshi">
+  <nav id="site-tabs"></nav>
+  <main class="main-shell oshi-shell">
+    <section class="oshi-rail" data-rail>
+      <div class="oshi-rail-title">
+        <span class="oshi-rail-label">推し診断</span>
+        <span class="oshi-rail-phase" data-rail-phase>走り / 価値観</span>
+      </div>
+      <div class="oshi-rail-track">
+        <span class="oshi-rail-progress" data-rail-progress></span>
+        <span class="oshi-rail-glow" aria-hidden="true"></span>
+      </div>
+      <div class="oshi-rail-meta">
+        <span data-rail-count>Q1 / 28</span>
+        <span data-rail-percent>0%</span>
+      </div>
+    </section>
+
+    <section class="oshi-quiz" data-quiz>
+      <div class="oshi-question">
+        <div class="oshi-question-index" data-question-index>QUESTION 01</div>
+        <div class="oshi-question-row">
+          <button class="btn btn--ghost oshi-back" type="button" data-prev>戻る</button>
+          <h2 class="oshi-question-text" data-question-text></h2>
+          <span class="oshi-question-spacer" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="oshi-options" data-options></div>
+    </section>
+
+    <section class="oshi-results" data-results hidden>
+      <div class="oshi-results-head">
+        <h2 class="oshi-results-title">あなたに響く選手はこの3名</h2>
+      </div>
+      <div class="oshi-result-grid" data-result-grid></div>
+      <div class="oshi-results-actions">
+        <button class="btn" type="button" data-reset>診断をやり直す</button>
+        <a class="btn btn--primary" href="/pages/oshi-all.html">全ドライバーを見る</a>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/scripts/base-layout.js"></script>
+  <script type="module" src="/scripts/pages/oshi.js"></script>
+</body>
+</html>

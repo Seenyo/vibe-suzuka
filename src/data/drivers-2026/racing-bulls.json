@@ -1,0 +1,126 @@
+﻿{
+  "team": "Racing Bulls",
+  "season": 2026,
+  "drivers": [
+    {
+      "id": "liam-lawson",
+      "name": { "en": "Liam Lawson", "ja": "リアム・ローソン" },
+      "team": "Racing Bulls",
+      "role": "driver",
+      "nationality": "New Zealand",
+      "birth_date": "2002-02-11",
+      "age": 23,
+      "debut_year": 2023,
+      "career_stage": "early",
+      "driving_style": "aggressive",
+      "race_strengths": ["qualifying", "racecraft", "adaptability"],
+      "risk_profile": "medium",
+      "personality_keywords": ["confident", "determined", "competitive"],
+      "fan_appeal": ["underdog", "junior_star", "future_leader"],
+      "notable_traits": "突然のチャンスでも結果を狙いにいく即応力が強み。",
+      "career_highlights": [
+        "2023年オランダGPでF1デビュー",
+        "2026年にRacing Bullsのレースドライバーに就任",
+        "複数カテゴリーでタイトル争いを経験した成長株"
+      ],
+      "trivia": [
+        "F1デビュー戦は負傷したダニエル・リカルドの代役だった",
+        "カート時代から“攻めのドライビング”で知られていた"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "fiery",
+      "communication_tone": "direct",
+      "offtrack_identity": "fast_track",
+      "consistency_profile": "developing",
+      "pressure_performance": "clutch",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "underdog",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["attacking", "young_star", "fearless", "fast_growth"]
+    },
+    {
+      "id": "arvid-lindblad",
+      "name": { "en": "Arvid Lindblad", "ja": "アービッド・リンドブラッド" },
+      "team": "Racing Bulls",
+      "role": "driver",
+      "nationality": "United Kingdom",
+      "birth_date": "2007-08-08",
+      "age": 18,
+      "debut_year": 2026,
+      "career_stage": "rookie",
+      "driving_style": "aggressive",
+      "race_strengths": ["raw_speed", "qualifying", "racecraft"],
+      "risk_profile": "medium",
+      "personality_keywords": ["ambitious", "composed", "fearless"],
+      "fan_appeal": ["rookie_rise", "red_bull_junior", "future_star"],
+      "notable_traits": "最年少記録を更新し続けてきたスピード型の新鋭。",
+      "career_highlights": [
+        "F3とF2で最年少勝利記録を樹立",
+        "2021年WSK Euro Seriesで優勝",
+        "2026年にRacing BullsでF1デビュー"
+      ],
+      "trivia": [
+        "父がスウェーデン系で、名前の由来にも北欧のルーツがある",
+        "レッドブル育成の中でも“最短距離”でF1に到達した"
+      ],
+      "social_presence": "medium",
+      "persona_archetype": "fiery",
+      "communication_tone": "calm",
+      "offtrack_identity": "academy_graduate",
+      "consistency_profile": "developing",
+      "pressure_performance": "unknown",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "rookie_rise",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["rookie", "raw_speed", "record_breaker", "future_champion"]
+    },
+    {
+      "id": "yuki-tsunoda",
+      "name": { "en": "Yuki Tsunoda", "ja": "角田 裕毅" },
+      "team": "Racing Bulls",
+      "role": "reserve",
+      "nationality": "Japan",
+      "birth_date": "2000-05-11",
+      "age": 25,
+      "debut_year": 2021,
+      "career_stage": "prime",
+      "driving_style": "aggressive",
+      "race_strengths": ["starts", "racecraft", "qualifying"],
+      "risk_profile": "medium",
+      "personality_keywords": ["fiery", "honest", "energetic"],
+      "fan_appeal": ["japanese_star", "fighter", "fan_favorite"],
+      "notable_traits": "攻めの姿勢と感情の熱量がそのまま伝わる、バトル型アタッカー。",
+      "career_highlights": [
+        "F1で自己最高位4位を記録",
+        "2026年にRed Bull／Racing Bullsのリザーブに就任",
+        "F1で100戦以上の経験を積み重ねた"
+      ],
+      "trivia": [
+        "ヨーロッパ移住後に急成長し、短期間でF1に到達した",
+        "無線での率直なコメントがファンに親しまれている"
+      ],
+      "social_presence": "high",
+      "persona_archetype": "fiery",
+      "communication_tone": "direct",
+      "offtrack_identity": "fan_favorite",
+      "consistency_profile": "steady",
+      "pressure_performance": "steady",
+      "preference_axes": {
+        "style": "aggressive",
+        "mindset": "instinctive",
+        "image": "fiery",
+        "story": "rapid_rise",
+        "values": "individual_brilliance"
+      },
+      "match_tags": ["fighter", "fan_favorite", "japanese_star", "aggressive"]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+*.log
+
+
+.claude/
+settings.local.json
+
+f1-documents/
+plan.md
+steps.md
+SPEC-SCROLLYTELLING.md
+SPEC.md
