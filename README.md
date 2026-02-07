@@ -50,6 +50,15 @@ npm run build
 npm run preview
 ```
 
+## Deploy to GitHub Pages
+
+This repository includes an Actions workflow at `.github/workflows/deploy-pages.yml` that deploys on every push to `main`.
+
+1. Open GitHub repository settings.
+2. Go to `Settings` -> `Pages`.
+3. Set `Build and deployment` -> `Source` to `GitHub Actions`.
+4. Push to `main` and wait for the `Deploy to GitHub Pages` workflow to complete.
+
 ## Animation Highlights
 
 - **SVG Motion Path**: Car follows the Suzuka racing line using `svg.createMotionPath()`

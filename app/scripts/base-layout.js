@@ -1,17 +1,19 @@
+const withBase = (path) => new URL(path, import.meta.env.BASE_URL).pathname;
+
 const tabs = [
-  { key: 'home', label: 'ホーム', href: '/index.html' },
-  { key: 'suzuka', label: '鈴鹿サーキット', href: '/pages/suzuka.html' },
-  { key: 'appeal', label: 'F1の魅力', href: '/pages/appeal.html' },
-  { key: 'history', label: 'F1年代記', href: '/pages/history.html' },
-  { key: 'rules', label: 'ルール解剖', href: '/pages/rules.html' },
-  { key: 'regulations-2026', label: '2026レギュレーション', href: '/pages/regulations-2026.html' },
-  { key: 'strategy', label: '戦略の教科書', href: '/pages/strategy.html' },
-  { key: 'operations', label: 'レース運営', href: '/pages/operations.html' },
-  { key: 'timing', label: 'タイミング画面解剖', href: '/pages/timing.html' },
-  { key: 'trivia', label: 'トリビア・アーカイブ', href: '/pages/trivia.html' },
-  { key: 'teams', label: '11チーム図鑑', href: '/pages/teams.html' },
-  { key: 'oshi', label: '推し診断', href: '/pages/oshi.html' },
-  { key: 'corner-map', label: 'Corner Map', href: '/pages/corner-map.html', hidden: true }
+  { key: 'home', label: 'ホーム', href: withBase('index.html') },
+  { key: 'suzuka', label: '鈴鹿サーキット', href: withBase('pages/suzuka.html') },
+  { key: 'appeal', label: 'F1の魅力', href: withBase('pages/appeal.html') },
+  { key: 'history', label: 'F1年代記', href: withBase('pages/history.html') },
+  { key: 'rules', label: 'ルール解剖', href: withBase('pages/rules.html') },
+  { key: 'regulations-2026', label: '2026レギュレーション', href: withBase('pages/regulations-2026.html') },
+  { key: 'strategy', label: '戦略の教科書', href: withBase('pages/strategy.html') },
+  { key: 'operations', label: 'レース運営', href: withBase('pages/operations.html') },
+  { key: 'timing', label: 'タイミング画面解剖', href: withBase('pages/timing.html') },
+  { key: 'trivia', label: 'トリビア・アーカイブ', href: withBase('pages/trivia.html') },
+  { key: 'teams', label: '11チーム図鑑', href: withBase('pages/teams.html') },
+  { key: 'oshi', label: '推し診断', href: withBase('pages/oshi.html') },
+  { key: 'corner-map', label: 'Corner Map', href: withBase('pages/corner-map.html'), hidden: true }
 ];
 
 const current = document.body.dataset.page;
