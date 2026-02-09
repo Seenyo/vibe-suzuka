@@ -1,4 +1,5 @@
-const withBase = (path) => new URL(path, import.meta.env.BASE_URL).pathname;
+const resolvedBase = new URL(import.meta.env.BASE_URL, window.location.origin);
+const withBase = (path) => new URL(path, resolvedBase).pathname;
 
 const tabs = [
   { key: 'home', label: 'ホーム', href: withBase('index.html') },
