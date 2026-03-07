@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>F1 2026</title>
+  <title>戦略の教科書 | F1 2026</title>
   <link rel="stylesheet" href="/styles/app.css" />
 </head>
 <body data-page="strategy">
   <nav id="site-tabs"></nav>
   <main class="main-shell">
+    <section class="page-hero-block">
+      <div class="tire-row">
+        <div class="tire tire--soft"><div class="tire-ring"></div><span class="tire-label">SOFT</span></div>
+        <div class="tire tire--med"><div class="tire-ring"></div><span class="tire-label">MED</span></div>
+        <div class="tire tire--hard"><div class="tire-ring"></div><span class="tire-label">HARD</span></div>
+        <div class="tire tire--inter"><div class="tire-ring"></div><span class="tire-label">INTER</span></div>
+        <div class="tire tire--wet"><div class="tire-ring"></div><span class="tire-label">WET</span></div>
+      </div>
+    </section>
     <section class="section-block markdown-shell">
       <div class="markdown-body" data-markdown data-md="race-strategy/race-strategy.md"></div>
     </section>
@@ -16,5 +25,6 @@
   <footer id="site-footer"></footer>
   <script type="module" src="/scripts/base-layout.js"></script>
   <script type="module" src="/scripts/pages/simple-markdown.js"></script>
+  <script type="module" src="/scripts/heroes.js"></script>
 </body>
 </html>

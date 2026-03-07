@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026リザルト | F1 2026</title>
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body data-page="results">
+  <nav id="site-tabs"></nav>
+
+  <main class="main-shell">
+    <header class="results-hero">
+      <span class="section-kicker">Live Season Data</span>
+      <h1 class="results-title">2026 <span class="results-title-accent">RESULTS</span></h1>
+      <p class="results-lead">今シーズンのカレンダー・リザルト・順位表をリアルタイムでチェック。鈴鹿までの流れをここで把握しよう。</p>
+    </header>
+
+    <nav class="results-subnav" role="tablist" aria-label="結果カテゴリー">
+      <button class="results-tab is-active" data-view="calendar" role="tab" aria-selected="true">カレンダー</button>
+      <button class="results-tab" data-view="races" role="tab" aria-selected="false">レース結果</button>
+      <button class="results-tab" data-view="drivers" role="tab" aria-selected="false">ドライバー</button>
+      <button class="results-tab" data-view="constructors" role="tab" aria-selected="false">コンストラクター</button>
+    </nav>
+
+    <section class="results-body">
+      <div class="results-view is-active" data-view="calendar" role="tabpanel">
+        <div class="results-state results-state--loading">
+          <div class="results-skeleton"></div>
+          <div class="results-skeleton"></div>
+          <div class="results-skeleton"></div>
+        </div>
+      </div>
+      <div class="results-view" data-view="races" role="tabpanel" hidden>
+        <div class="results-state results-state--loading">
+          <div class="results-skeleton"></div>
+          <div class="results-skeleton"></div>
+        </div>
+      </div>
+      <div class="results-view" data-view="drivers" role="tabpanel" hidden>
+        <div class="results-state results-state--loading">
+          <div class="results-skeleton"></div>
+          <div class="results-skeleton"></div>
+        </div>
+      </div>
+      <div class="results-view" data-view="constructors" role="tabpanel" hidden>
+        <div class="results-state results-state--loading">
+          <div class="results-skeleton"></div>
+          <div class="results-skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="results-source">
+      Data: <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1 API</a>
+    </p>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="/scripts/base-layout.js"></script>
+  <script type="module" src="/scripts/pages/results.js"></script>
+</body>
+</html>

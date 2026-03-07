@@ -3,12 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>F1 2026</title>
+  <title>タイミング画面解剖 | F1 2026</title>
   <link rel="stylesheet" href="/styles/app.css" />
 </head>
 <body data-page="timing">
   <nav id="site-tabs"></nav>
   <main class="main-shell">
+    <section class="page-hero-block">
+      <div class="timing-tower" aria-label="Live timing mock">
+        <div class="tower-row">
+          <span class="tower-bar" style="background:var(--team-mclaren)"></span>
+          <span class="tower-code">NOR</span>
+          <span class="tower-sectors">
+            <span class="tower-sector sector-p"></span>
+            <span class="tower-sector sector-g"></span>
+            <span class="tower-sector sector-p"></span>
+          </span>
+          <span class="tower-time">1:29.<span class="tower-ms">347</span></span>
+        </div>
+        <div class="tower-row">
+          <span class="tower-bar" style="background:var(--team-ferrari)"></span>
+          <span class="tower-code">LEC</span>
+          <span class="tower-sectors">
+            <span class="tower-sector sector-g"></span>
+            <span class="tower-sector sector-p"></span>
+            <span class="tower-sector sector-y"></span>
+          </span>
+          <span class="tower-time">1:29.<span class="tower-ms">612</span></span>
+        </div>
+        <div class="tower-row">
+          <span class="tower-bar" style="background:var(--team-redbull)"></span>
+          <span class="tower-code">VER</span>
+          <span class="tower-sectors">
+            <span class="tower-sector sector-y"></span>
+            <span class="tower-sector sector-g"></span>
+            <span class="tower-sector sector-g"></span>
+          </span>
+          <span class="tower-time">1:29.<span class="tower-ms">988</span></span>
+        </div>
+      </div>
+    </section>
     <section class="section-block markdown-shell">
       <div class="markdown-body" data-markdown data-md="timing-screen-guide/timing-screen-guide.md"></div>
     </section>
@@ -16,5 +50,6 @@
   <footer id="site-footer"></footer>
   <script type="module" src="/scripts/base-layout.js"></script>
   <script type="module" src="/scripts/pages/simple-markdown.js"></script>
+  <script type="module" src="/scripts/heroes.js"></script>
 </body>
 </html>

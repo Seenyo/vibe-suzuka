@@ -12,6 +12,7 @@ const appPages = [
   'timing',
   'trivia',
   'teams',
+  'results',
   'oshi',
   'oshi-all',
   'corner-map'

@@ -3,12 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>F1 2026</title>
+  <title>F1年代記 | F1 2026</title>
   <link rel="stylesheet" href="/styles/app.css" />
 </head>
 <body data-page="history">
   <nav id="site-tabs"></nav>
   <main class="main-shell">
+    <section class="page-hero-block">
+      <div class="odometer" aria-label="1950 to 2026">
+        <div class="odo-slot"><div class="odo-reel"></div></div>
+        <div class="odo-slot"><div class="odo-reel"></div></div>
+        <div class="odo-slot"><div class="odo-reel"></div></div>
+        <div class="odo-slot"><div class="odo-reel"></div></div>
+      </div>
+    </section>
     <section class="section-block markdown-shell">
       <div class="markdown-body" data-markdown data-md="f1-history/f1-history.md"></div>
     </section>
@@ -16,5 +24,6 @@
   <footer id="site-footer"></footer>
   <script type="module" src="/scripts/base-layout.js"></script>
   <script type="module" src="/scripts/pages/simple-markdown.js"></script>
+  <script type="module" src="/scripts/heroes.js"></script>
 </body>
 </html>

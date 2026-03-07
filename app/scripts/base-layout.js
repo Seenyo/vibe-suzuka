@@ -13,6 +13,7 @@ const tabs = [
   { key: 'timing', label: 'タイミング画面解剖', href: withBase('pages/timing.html') },
   { key: 'trivia', label: 'トリビア・アーカイブ', href: withBase('pages/trivia.html') },
   { key: 'teams', label: '11チーム図鑑', href: withBase('pages/teams.html') },
+  { key: 'results', label: '2026リザルト', href: withBase('pages/results.html') },
   { key: 'oshi', label: '推し診断', href: withBase('pages/oshi.html') },
   { key: 'corner-map', label: 'Corner Map', href: withBase('pages/corner-map.html'), hidden: true }
 ];

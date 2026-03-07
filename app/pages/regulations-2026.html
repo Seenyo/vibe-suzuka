@@ -3,12 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>F1 2026</title>
+  <title>2026レギュレーション | F1 2026</title>
   <link rel="stylesheet" href="/styles/app.css" />
 </head>
 <body data-page="regulations-2026">
   <nav id="site-tabs"></nav>
   <main class="main-shell">
+    <section class="page-hero-block">
+      <div class="car-morph">
+        <svg class="car-svg" viewBox="0 0 200 80">
+          <!-- simplified top-down F1 silhouettes -->
+          <path class="car-2025" d="M 20 40 L 30 22 L 60 20 L 70 30 L 130 30 L 140 20 L 170 22 L 180 40 L 170 58 L 140 60 L 130 50 L 70 50 L 60 60 L 30 58 Z" />
+          <path class="car-2026" d="M 28 40 L 36 26 L 62 24 L 70 32 L 130 32 L 138 24 L 164 26 L 172 40 L 164 54 L 138 56 L 130 48 L 70 48 L 62 56 L 36 54 Z" />
+        </svg>
+        <span class="car-delta car-delta--w">-200mm 幅</span>
+        <span class="car-delta car-delta--l">-30kg 軽量化</span>
+      </div>
+    </section>
     <section class="section-block markdown-shell">
       <div class="markdown-body" data-markdown data-md="regulations-2026/regulations-2026.md"></div>
     </section>
@@ -16,5 +27,6 @@
   <footer id="site-footer"></footer>
   <script type="module" src="/scripts/base-layout.js"></script>
   <script type="module" src="/scripts/pages/simple-markdown.js"></script>
+  <script type="module" src="/scripts/heroes.js"></script>
 </body>
 </html>

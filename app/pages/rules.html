@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>F1 2026</title>
+  <title>ルール解剖 | F1 2026</title>
   <link rel="stylesheet" href="/styles/app.css" />
 </head>
 <body data-page="rules">
   <nav id="site-tabs"></nav>
   <main class="main-shell">
+    <section class="page-hero-block">
+      <div class="flag-fan" aria-label="F1 flags">
+        <div class="flag flag--blue"></div>
+        <div class="flag flag--red"></div>
+        <div class="flag flag--chequered"></div>
+        <div class="flag flag--green"></div>
+        <div class="flag flag--yellow"></div>
+      </div>
+    </section>
     <section class="section-block markdown-shell">
       <div class="markdown-body" data-markdown data-md="f1-rules/f1-rules.md"></div>
     </section>
@@ -16,5 +25,6 @@
   <footer id="site-footer"></footer>
   <script type="module" src="/scripts/base-layout.js"></script>
   <script type="module" src="/scripts/pages/simple-markdown.js"></script>
+  <script type="module" src="/scripts/heroes.js"></script>
 </body>
 </html>

@@ -3,12 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>F1 2026</title>
+  <title>トリビア・アーカイブ | F1 2026</title>
   <link rel="stylesheet" href="/styles/app.css" />
 </head>
 <body data-page="trivia">
   <nav id="site-tabs"></nav>
   <main class="main-shell">
+    <section class="page-hero-block">
+      <div class="slot-machine" aria-label="Trivia slot machine">
+        <div class="slot-window"><div class="slot-reel"></div></div>
+        <div class="slot-window"><div class="slot-reel"></div></div>
+        <div class="slot-window"><div class="slot-reel"></div></div>
+      </div>
+    </section>
     <section class="section-block markdown-shell">
       <div class="markdown-body" data-markdown data-md="f1-trivia/f1-trivia.md"></div>
     </section>
@@ -16,5 +23,6 @@
   <footer id="site-footer"></footer>
   <script type="module" src="/scripts/base-layout.js"></script>
   <script type="module" src="/scripts/pages/simple-markdown.js"></script>
+  <script type="module" src="/scripts/heroes.js"></script>
 </body>
 </html>
