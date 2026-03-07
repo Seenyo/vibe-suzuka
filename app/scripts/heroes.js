@@ -101,30 +101,70 @@ function rules() {
 }
 
 // ─────────────────────────────────────────────────────────
-// 4. REGULATIONS-2026 — Car silhouette morph (crossfade + scale)
+// 4. REGULATIONS-2026 — Power split ring (ICE ⇄ Electric, 85/15 → 50/50)
 // ─────────────────────────────────────────────────────────
 function regulations() {
-  const car25 = $('.car-2025');
-  const car26 = $('.car-2026');
-  const labels = $$('.car-delta');
-  if (!car25) return;
+  const ring = $('.power-ring');
+  const arcs = $$('.power-arc');
+  const ice = $('[data-power-ice]');
+  const elec = $('[data-power-elec]');
+  const caption = $('.power-caption');
+  if (!ring) return;
+
+  // semicircle length: π × r = π × 85
+  const len = Math.PI * 85;
+  arcs.forEach(a => {
+    a.style.strokeDasharray = len;
+    a.style.strokeDashoffset = len;
+  });
 
   if (reduced) {
-    car25.style.opacity = 0;
-    car26.style.opacity = 1;
-    labels.forEach(l => { l.style.opacity = 1; });
+    ring.style.opacity = 1;
+    ring.style.transform = 'rotate(0deg)';
+    arcs.forEach(a => { a.style.strokeDashoffset = 0; });
+    ice.textContent = '50';
+    elec.textContent = '50';
+    caption.style.opacity = 1;
     return;
   }
 
-  const tl = createTimeline({ loop: true, defaults: { ease: 'inOutQuad' } });
-  tl.add(car25, { opacity: [1, 1], duration: 1400 })
-    .add(car25, { opacity: 0, scaleX: 0.9, scaleY: 0.94, duration: 900 })
-    .add(car26, { opacity: [0, 1], scaleX: [1.1, 1], scaleY: [1.06, 1], duration: 900 }, '<<')
-    .add(labels, { opacity: [0, 1], translateY: [-8, 0], duration: 500, delay: stagger(120) }, '-=300')
-    .add({}, { duration: 2000 }) // hold
-    .add(labels, { opacity: 0, duration: 300 })
-    .add(car26, { opacity: 0, duration: 500 })
-    .add(car25, { opacity: 1, scaleX: 1, scaleY: 1, duration: 500 }, '<<');
+  // ring: fade + settle rotation
+  animate(ring, {
+    opacity: [0, 1],
+    rotate: [-12, 0],
+    duration: 1600,
+    ease: 'outQuart',
+  });
+
+  // arcs: both draw from top, meeting at bottom
+  animate(arcs, {
+    strokeDashoffset: 0,
+    duration: 2000,
+    delay: 300,
+    ease: 'inOutQuart',
+  });
+
+  // counters: race from old era (85/15) to new equilibrium (50/50)
+  const state = { ice: 85, elec: 15 };
+  animate(state, {
+    ice: 50,
+    elec: 50,
+    duration: 2200,
+    delay: 500,
+    ease: 'outExpo',
+    onUpdate: () => {
+      ice.textContent = Math.round(state.ice);
+      elec.textContent = Math.round(state.elec);
+    },
+  });
+
+  animate(caption, {
+    opacity: [0, 1],
+    translateY: [8, 0],
+    duration: 800,
+    delay: 2000,
+    ease: 'outQuad',
+  });
 }
 
 // ─────────────────────────────────────────────────────────

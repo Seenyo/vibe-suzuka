@@ -2141,46 +2141,118 @@ body[data-page=""] .hero {
   box-shadow: 0 4px 16px rgba(0,0,0,0.4);
   opacity: 0;
 }
+/* z-index follows DOM order: later = higher = rightmost on top (natural card fan) */
+.flag:nth-child(1) { z-index: 1; }
+.flag:nth-child(2) { z-index: 2; }
+.flag:nth-child(3) { z-index: 3; }
+.flag:nth-child(4) { z-index: 4; }
+.flag:nth-child(5) { z-index: 5; }
 .flag--chequered {
-  z-index: 5;
   background:
     repeating-conic-gradient(#f0f0f0 0 25%, #0a0a0a 0 50%) 0 0 / 20px 20px;
 }
-.flag--yellow { z-index: 4; background: #ffd500; }
-.flag--green  { z-index: 3; background: #00a650; }
-.flag--red    { z-index: 2; background: #e10600; }
-.flag--blue   { z-index: 1; background: #0066cc; }
+.flag--yellow { background: #ffd500; }
+.flag--green  { background: #00a650; }
+.flag--red    { background: #e10600; }
+.flag--blue   { background: #0066cc; }
 
-/* ---- 4. REGULATIONS: Car morph ---- */
-.car-morph {
+/* ---- 4. REGULATIONS: Power split ring (ICE vs Electric) ---- */
+.power-split {
   position: relative;
-  width: min(320px, 90vw);
+  width: min(280px, 78vw);
+  aspect-ratio: 1;
 }
-.car-svg { width: 100%; height: auto; display: block; }
-.car-2025, .car-2026 {
+.power-ring {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  transform: rotate(-12deg);
+  opacity: 0;
+}
+.power-arc {
   fill: none;
-  stroke-width: 2.5;
-  stroke-linejoin: round;
+  stroke-width: 14;
   stroke-linecap: round;
-  transform-origin: center;
 }
-.car-2025 { stroke: var(--text-dim); }
-.car-2026 {
-  stroke: var(--accent);
-  opacity: 0;
-  filter: drop-shadow(0 0 6px rgba(225,6,0,0.5));
+.power-arc--ice {
+  stroke: url(#grad-ice);
+  filter:
+    drop-shadow(0 0 6px rgba(255, 77, 42, 0.7))
+    drop-shadow(0 0 18px rgba(225, 6, 0, 0.45))
+    drop-shadow(0 0 36px rgba(225, 6, 0, 0.2));
 }
-.car-delta {
+.power-arc--elec {
+  stroke: url(#grad-elec);
+  filter:
+    drop-shadow(0 0 6px rgba(80, 200, 255, 0.7))
+    drop-shadow(0 0 18px rgba(42, 111, 255, 0.45))
+    drop-shadow(0 0 36px rgba(42, 111, 255, 0.2));
+}
+.power-divider {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.power-core {
   position: absolute;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: var(--accent-amber);
-  opacity: 0;
-  white-space: nowrap;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  place-items: center;
+  padding: 0 14%;
 }
-.car-delta--w { top: -8px; left: 50%; transform: translateX(-50%); }
-.car-delta--l { bottom: -8px; right: 0; }
+.power-seam {
+  width: 1px;
+  height: 58%;
+  background: linear-gradient(180deg,
+    transparent,
+    rgba(255, 120, 80, 0.6) 45%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(80, 180, 255, 0.6) 55%,
+    transparent);
+  filter: blur(0.5px);
+  animation: seam-pulse 2.4s ease-in-out infinite;
+}
+@keyframes seam-pulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(0.9); }
+  50%      { opacity: 1;   transform: scaleY(1); }
+}
+.power-half {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+}
+.power-half--ice  { justify-self: end;   text-align: right; }
+.power-half--elec { justify-self: start; text-align: left; }
+.power-pct {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 9vw, 2.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.power-half--ice  .power-pct { color: #ff5a3a; text-shadow: 0 0 14px rgba(255, 77, 42, 0.5); }
+.power-half--elec .power-pct { color: #4ab8ff; text-shadow: 0 0 14px rgba(74, 184, 255, 0.5); }
+.power-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.power-caption {
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+  opacity: 0;
+}
 
 /* ---- 5. STRATEGY: Tire drop ---- */
 .tire-row {
