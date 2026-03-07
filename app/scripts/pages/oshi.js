@@ -115,6 +115,7 @@ const selectOption = (optionIndex) => {
   }
   state.currentIndex += 1;
   renderQuestion(state.currentIndex);
+  elements.quiz?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
 const formatPreferenceAxes = (axes) => {

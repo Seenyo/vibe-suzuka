@@ -1,8 +1,17 @@
 import { animate, createTimeline, stagger, utils } from 'animejs';
 
+document.documentElement.classList.add('heroes-js');
+
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+// Pause looping heroes when scrolled off-screen (battery + CPU)
+function whenVisible(el, onEnter, onLeave) {
+  if (!el) return onEnter();
+  new IntersectionObserver(([e]) => e.isIntersecting ? onEnter() : onLeave())
+    .observe(el);
+}
 
 // ─────────────────────────────────────────────────────────
 // 1. APPEAL — Speedometer
@@ -209,7 +218,7 @@ function operations() {
     return;
   }
 
-  const tl = createTimeline({ loop: true });
+  const tl = createTimeline({ loop: true, autoplay: false });
   // illuminate columns one by one
   cols.forEach((_, i) => {
     tl.call(() => lights[i].forEach(l => l.classList.add('is-on')), i * 900);
@@ -220,6 +229,8 @@ function operations() {
   tl.call(() => lights.flat().forEach(l => l.classList.remove('is-on')), cols.length * 900 + 900);
   // pause before loop
   tl.call(() => {}, cols.length * 900 + 3400);
+
+  whenVisible($('.page-hero-block'), () => tl.play(), () => tl.pause());
 }
 
 // ─────────────────────────────────────────────────────────
@@ -255,8 +266,11 @@ function timing() {
       }, ri * 180);
     });
   }
-  tick();
-  setInterval(tick, 2200);
+  let timer = null;
+  whenVisible($('.page-hero-block'),
+    () => { if (!timer) { tick(); timer = setInterval(tick, 2200); } },
+    () => { clearInterval(timer); timer = null; }
+  );
 }
 
 // ─────────────────────────────────────────────────────────

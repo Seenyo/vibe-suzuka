@@ -26,11 +26,23 @@ async function fetchJson(path) {
   const cached = sessionStorage.getItem(key);
   if (cached) return JSON.parse(cached);
 
-  const res = await fetch(`${API}/${path}`, { headers: { Accept: 'application/json' } });
-  if (!res.ok) throw new Error(`API ${res.status}: ${path}`);
-  const json = await res.json();
-  sessionStorage.setItem(key, JSON.stringify(json));
-  return json;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const res = await fetch(`${API}/${path}`, {
+      headers: { Accept: 'application/json' },
+      signal: ctrl.signal,
+    });
+    if (!res.ok) throw new Error(`API ${res.status}: ${path}`);
+    const json = await res.json();
+    sessionStorage.setItem(key, JSON.stringify(json));
+    return json;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('接続がタイムアウトしました（8秒）');
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 const getSchedule = () =>

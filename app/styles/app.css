@@ -1,6 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;600;700&display=swap');
-
-:root {
+﻿:root {
   --font-display: 'Archivo Black', sans-serif;
   --font-body: 'Zen Kaku Gothic New', system-ui, -apple-system, sans-serif;
   --font-mono: 'DM Mono', monospace;
@@ -635,6 +633,7 @@ body[data-page]:not([data-page=""])::after {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   padding: 10px 18px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -921,6 +920,7 @@ body[data-page=""] .hero {
 }
 
 .oshi-back {
+  min-height: 44px;
   padding: 8px 14px;
   font-size: 0.7rem;
   letter-spacing: 0.22em;
@@ -1370,7 +1370,8 @@ body[data-page=""] .hero {
   background: transparent;
   color: var(--text-strong);
   font-size: 0.75rem;
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 6px 16px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -2090,7 +2091,7 @@ body[data-page=""] .hero {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.3em;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 /* ---- 2. HISTORY: Year odometer ---- */
@@ -2139,8 +2140,8 @@ body[data-page=""] .hero {
   border-radius: 4px 4px 0 0;
   transform-origin: 50% 100%;
   box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-  opacity: 0;
 }
+.heroes-js .flag { opacity: 0; }
 /* z-index follows DOM order: later = higher = rightmost on top (natural card fan) */
 .flag:nth-child(1) { z-index: 1; }
 .flag:nth-child(2) { z-index: 2; }
@@ -2167,9 +2168,8 @@ body[data-page=""] .hero {
   height: 100%;
   display: block;
   overflow: visible;
-  transform: rotate(-12deg);
-  opacity: 0;
 }
+.heroes-js .power-ring { transform: rotate(-12deg); opacity: 0; }
 .power-arc {
   fill: none;
   stroke-width: 14;
@@ -2238,7 +2238,7 @@ body[data-page=""] .hero {
   font-size: 0.58rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 .power-caption {
   position: absolute;
@@ -2249,7 +2249,7 @@ body[data-page=""] .hero {
   font-size: 0.62rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: var(--text-muted);
   white-space: nowrap;
   opacity: 0;
 }
@@ -2265,8 +2265,8 @@ body[data-page=""] .hero {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  opacity: 0;
 }
+.heroes-js .tire { opacity: 0; }
 .tire-ring {
   width: clamp(42px, 12vw, 64px);
   height: clamp(42px, 12vw, 64px);
@@ -2284,7 +2284,7 @@ body[data-page=""] .hero {
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.15em;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 /* ---- 6. OPERATIONS: Start lights ---- */
@@ -2394,9 +2394,9 @@ body[data-page=""] .hero {
 .grid-bar {
   height: 14px;
   border-radius: 3px;
-  opacity: 0;
   box-shadow: 0 2px 8px rgba(0,0,0,0.4);
 }
+.heroes-js .grid-bar { opacity: 0; }
 .grid-bar:nth-child(even) { margin-left: 24%; }
 .grid-bar:nth-child(odd)  { margin-right: 24%; }
 
