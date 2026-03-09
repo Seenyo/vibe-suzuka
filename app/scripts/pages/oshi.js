@@ -161,6 +161,91 @@ const renderAttributeItem = (label, value, field) => {
   return item;
 };
 
+const carouselState = { index: 0, total: 0 };
+
+const goToSlide = (index) => {
+  const cards = elements.resultGrid?.querySelectorAll('.expanding-card');
+  const dots = document.querySelectorAll('.oshi-carousel-dot');
+  if (!cards?.length) return;
+  carouselState.index = Math.max(0, Math.min(index, cards.length - 1));
+
+  cards.forEach((card, i) => {
+    card.classList.toggle('is-active', i === carouselState.index);
+  });
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('is-active', i === carouselState.index);
+  });
+
+  const prevBtn = document.querySelector('[data-carousel-prev]');
+  const nextBtn = document.querySelector('[data-carousel-next]');
+  if (prevBtn) prevBtn.disabled = carouselState.index === 0;
+  if (nextBtn) nextBtn.disabled = carouselState.index >= cards.length - 1;
+};
+
+const buildCarouselNav = (count) => {
+  const nav = document.querySelector('[data-carousel-nav]');
+  if (!nav) return;
+  nav.innerHTML = '';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'oshi-carousel-arrow';
+  prevBtn.dataset.carouselPrev = '';
+  prevBtn.setAttribute('aria-label', '前へ');
+  prevBtn.innerHTML = '‹';
+  prevBtn.addEventListener('click', () => goToSlide(carouselState.index - 1));
+
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'oshi-carousel-arrow';
+  nextBtn.dataset.carouselNext = '';
+  nextBtn.setAttribute('aria-label', '次へ');
+  nextBtn.innerHTML = '›';
+  nextBtn.addEventListener('click', () => goToSlide(carouselState.index + 1));
+
+  const dotsContainer = document.createElement('div');
+  dotsContainer.className = 'oshi-carousel-dots';
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'oshi-carousel-dot';
+    dot.setAttribute('aria-label', `結果 ${i + 1}`);
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  }
+
+  nav.appendChild(prevBtn);
+  nav.appendChild(dotsContainer);
+  nav.appendChild(nextBtn);
+};
+
+const setupSwipe = () => {
+  const grid = elements.resultGrid;
+  if (!grid) return;
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+
+  grid.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+
+  grid.addEventListener('touchend', (e) => {
+    if (!tracking) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) < 40 || Math.abs(dy) > Math.abs(dx)) return;
+    if (dx < 0) {
+      goToSlide(carouselState.index + 1);
+    } else {
+      goToSlide(carouselState.index - 1);
+    }
+  }, { passive: true });
+};
+
 const renderResults = (results) => {
   if (!elements.resultGrid) return;
   elements.resultGrid.innerHTML = '';
@@ -174,14 +259,15 @@ const renderResults = (results) => {
   }
 
   const accents = ['#b3131b', '#7f1016', '#53090d'];
-  results.slice(0, 3).forEach((result, index) => {
+  const top = results.slice(0, 3);
+  carouselState.total = top.length;
+  carouselState.index = 0;
+
+  top.forEach((result, index) => {
     const { driver, rawScore } = result;
     const card = document.createElement('article');
     card.className = 'expanding-card';
     card.style.setProperty('--card-accent', accents[index % accents.length]);
-    if (index === 0) card.classList.add('is-active');
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
 
     card.innerHTML = `
       <div class="expanding-card-summary">
@@ -195,6 +281,9 @@ const renderResults = (results) => {
           <span class="chip">${labelValue('persona_archetype', driver.persona_archetype)}</span>
           <span class="chip">${labelValue('career_stage', driver.career_stage)}</span>
         </div>
+        <button class="expanding-detail-toggle" type="button">
+          詳細を見る <span class="toggle-arrow">▾</span>
+        </button>
       </div>
     `;
 
@@ -223,24 +312,31 @@ const renderResults = (results) => {
     attrs.appendChild(renderAttributeItem(labelAttribute('trivia'), driver.trivia, 'trivia'));
     body.appendChild(attrs);
     card.appendChild(body);
+
+    // Toggle detail accordion
+    const toggleBtn = card.querySelector('.expanding-detail-toggle');
+    toggleBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = card.classList.toggle('is-open');
+      const label = toggleBtn.childNodes[0];
+      if (label) label.textContent = isOpen ? '閉じる ' : '詳細を見る ';
+    });
+
     elements.resultGrid.appendChild(card);
   });
 
-  const cards = elements.resultGrid.querySelectorAll('.expanding-card');
-  const activateCard = (card) => {
-    cards.forEach((item) => item.classList.remove('is-active'));
-    card.classList.add('is-active');
-  };
+  buildCarouselNav(top.length);
+  setupSwipe();
+  goToSlide(0);
 
-  cards.forEach((card) => {
-    card.addEventListener('click', () => activateCard(card));
-    card.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        activateCard(card);
-      }
+  if (!prefersReducedMotion) {
+    animate('.expanding-card.is-active', {
+      opacity: [0, 1],
+      translateY: [20, 0],
+      duration: 600,
+      ease: 'outQuad'
     });
-  });
+  }
 };
 
 const showResults = () => {

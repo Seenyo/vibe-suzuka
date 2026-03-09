@@ -1,14 +1,17 @@
 ﻿<!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>推し診断 | F1 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;600;700&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/styles/app.css" />
 </head>
+
 <body data-page="oshi">
   <nav id="site-tabs"></nav>
   <main class="main-shell oshi-shell">
@@ -43,7 +46,10 @@
       <div class="oshi-results-head">
         <h2 class="oshi-results-title">あなたに響く選手はこの3名</h2>
       </div>
-      <div class="oshi-result-grid" data-result-grid></div>
+      <div class="oshi-result-carousel">
+        <div class="oshi-result-grid" data-result-grid></div>
+        <nav class="oshi-carousel-nav" data-carousel-nav></nav>
+      </div>
       <div class="oshi-results-actions">
         <button class="btn" type="button" data-reset>診断をやり直す</button>
         <a class="btn btn--primary" href="oshi-all.html">全ドライバーを見る</a>
@@ -54,4 +60,5 @@
   <script type="module" src="/scripts/base-layout.js"></script>
   <script type="module" src="/scripts/pages/oshi.js"></script>
 </body>
+
 </html>
